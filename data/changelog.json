@@ -301,5 +301,21 @@
       "https://www.ibtimes.com/china-unannounced-naval-deployment-taiwan-blockade-3809720",
       "https://intelligencereport.org/2026/11/23/federal-ai-framework-governors-congress/"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "kind": "checkin",
+    "headline": "Thanksgiving week: AI-agent intrusions reported, chips rebound; no lines moved",
+    "body": "No lines moved and none resolved. Leads, not sources: Switzerland's BACS reportedly confirmed on 24 November its first AI-agent intrusions (five cases, three at critical-infrastructure operators, entry through weak passwords and known flaws), and CISA added a MONAI Label flaw to its exploited catalog that Amazon's CISO tied to an agent-driven break-in at a university; the BACS page did not open from the cloud, so incidents (0.0) and ai-cyberattack-infrastructure (78%) hold until the desktop run reads it. Watched, no change: Congress was in Thanksgiving recess with no AI floor vote and GAIA still unscheduled before the 11 December funding deadline (state-ai-laws-preempted 42%, federal-ai-statute 65%); the PLA's weeks-long amphibious rehearsal in Dacheng Bay, Fujian, built an 800 m floating bridge but imposed no inspection regime or boarding (taiwan-chip-supply-shock 15%); Bessent said Trump and Xi agreed humans stay in military AI decisions, still no text (compute-verification-talks 50%, compute-treaty 0.0); semiconductors rebounded late in the week (ai-equity-drawdown 55%); Qwen4-Max (16 November) carries no independent ECI number yet (open-weights-gap 0.25); lonvo-z's PDUFA date is 10 March 2027, inside the first-half signal. Markets: Polymarket's AI-bubble market fell 62.5 → 40 and Kalshi's AI-regulation-by-2028 rose 26.5 → 48 with no floor action found to explain it; the VERVE-102 market's 72.5 → 34 swing is one trade on $9 of liquidity; none moves a line. Weak sources this week: all are press or newsletters; BACS, Semafor, NPR, The Hill and US News did not open, and the SOX weekly change conflicts between Yahoo (a loss) and Longbridge (+9.25%), so it was not used.",
+    "touched": [],
+    "sources": [
+      "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261128/",
+      "https://superpowerdaily.com/posts/cisa-adds-two-exploited-flaws-to-its-catalog-including-one-linked-to-ai-attackers",
+      "https://www.dcaidecoded.com/p/november-23-this-week-in-ai-federal",
+      "https://calebknapp.substack.com/p/weekly-ai-digest-week-of-november-330",
+      "https://gcaptain.com/chinese-military-tests-new-taiwan-landing-tactics-in-coastal-drills/",
+      "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html",
+      "https://www.hcplive.com/view/lonvo-z-bla-accepted-fda-priority-review-hae"
+    ]
   }
 ]
