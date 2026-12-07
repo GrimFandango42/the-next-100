@@ -317,5 +317,23 @@
       "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html",
       "https://www.hcplive.com/view/lonvo-z-bla-accepted-fda-priority-review-hae"
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "kind": "checkin",
+    "headline": "CISA confirms agentic-AI intrusions, chips hit a new low; two lines up",
+    "body": "Two lines moved, none resolved. CISA's 1 December alert says it has responded to numerous incidents in which attackers used agentic offensive frameworks against federal agencies, state and local governments and critical infrastructure, with no disruption, counts or victims given; ai-cyberattack-infrastructure 0.78 → 0.80 and the incidents note updated (reading 0.0 holds). FRED shows the SOX at a new low of 8,408.59 on 20 November, 42.5% below the June record, after an 11.7% November fall that followed October's 15.4%; it closed 9,362.48 on 4 December; ai-equity-drawdown 0.55 → 0.57. Watched, no change: BLS reports payrolls −6,000 in November with unemployment 4.0% and 2.4% for bachelor's holders (entry-level-hiring-contracts 85%); no preemption bill has passed a chamber and GAIA remains a discussion draft (state-ai-laws-preempted 42%); China's coast guard patrolled east of Taiwan two days after the 28 November local elections with no boarding or inspection regime (taiwan-chip-supply-shock 15%); the US–China superintelligence channel still has no compute or chip agenda (compute-verification-talks 50%, compute-treaty 0.0). Lead, not a source: press analyses of Copernicus daily ERA5 data put November 2026 at about 2.05°C above 1850–1900, the first month over 2°C; the official C3S bulletin was not yet out and the warming metric takes annual figures, so nothing moved (two-degrees-breached tests a 20-year mean around 2050). Markets: Polymarket's AI-bubble market rose 40 → 52.5, in line with the SOX slide; Kalshi's fusion-by-2030 fell 43.9 → 32.6 with no Helion news found to explain it, so helion-delivers-microsoft (40%) holds. Weak sources: the SOX monthly-fall framing comes from 24/7 Wall St. and a PR Newswire release that disagree with each other, so only FRED figures were used; the Taiwan and climate items rest on press.",
+    "touched": [
+      "ai-cyberattack-infrastructure",
+      "ai-equity-drawdown"
+    ],
+    "sources": [
+      "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d",
+      "https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/",
+      "https://fred.stlouisfed.org/series/NASDAQSOX",
+      "https://www.bls.gov/news.Release/empsit.htm",
+      "https://gcaptain.com/taiwan-condemns-post-election-chinese-coast-guard-patrol/",
+      "https://www.downtoearth.org.in/climate-change/global-temperatures-cross-2c-november-2026-set-to-be-hottest-on-record"
+    ]
   }
 ]

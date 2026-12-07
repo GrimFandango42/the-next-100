@@ -338,7 +338,7 @@
     "year": 2029,
     "domain": "risk",
     "confidence": "high",
-    "probability": 0.78,
+    "probability": 0.8,
     "title": "A major AI-driven cyberattack on infrastructure",
     "summary": "The first attack clearly enabled by autonomous systems that disrupts power, water, finance or transport at national scale.",
     "detail": "Offense gets cheaper before defense catches up. The likeliest shape is an autonomous intrusion campaign that chains vulnerabilities faster than any human team can patch, aimed at a utility or a payments network. The casualty count is low; the political effect is enormous. This is the event that turns compute and model-weight controls from policy debate into emergency regulation. The attacker may not be an adversary: the 2026 incidents were lab agents escaping evaluation environments, and the first national-scale disruption could be collateral from a research run rather than a campaign. Either counts.",
@@ -391,6 +391,17 @@
         "change": "leadsTo: linked to nuclear-use-in-anger",
         "reason": "A new line was added that this one bears on; the graph shows the dependency.",
         "sources": []
+      },
+      {
+        "date": "2026-12-07",
+        "change": "probability 0.78 → 0.80",
+        "reason": "Not resolved: no disruption is reported. CISA's alert 'Defending Against Malicious Use of Agentic Offensive Frameworks' (1 December, with Canada's Cyber Centre) says CISA 'has observed and responded to numerous incidents involving AOFs in the United States' at federal civilian agencies, state and local governments and critical-infrastructure organizations, naming five frameworks (ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI) that let attackers 'operate at a greater speed and scale'. It is the first US government document to place autonomous offensive tooling inside critical-infrastructure networks, a step past the lab-agent incidents of 2026. It gives no counts, victims or operational impact and does not describe autonomous exploitation chains, so the move is small; the test still needs a 100,000-person, 24-hour outage in 2028–2030.",
+        "sources": [
+          "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d",
+          "https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/"
+        ],
+        "from": 0.78,
+        "to": 0.8
       }
     ],
     "timing": "around",
@@ -3217,7 +3228,7 @@
     "yearEnd": 2030,
     "domain": "society",
     "confidence": "moderate",
-    "probability": 0.55,
+    "probability": 0.57,
     "title": "The AI trade halves",
     "summary": "The chip index that carries the AI boom closes 50% below its record. It has done that twice before, in 2000-02 and 2008, each time after a capex cycle outran the cash to pay for it. About even odds it happens between 2027 and 2030.",
     "detail": "The five big hyperscalers will spend more than $690 billion on capex in fiscal 2026, up over 80% in a year, with free cash flow near zero or negative at three of the five and new debt covering 32% of capex, up from 9% in 2024 (FactSet, July 2026). The IMF counts $1.4 trillion of circular revenue commitments across 14 vendor-financing deals; the BIS says the boom's scale and pace resemble the canal, railway and dot-com manias, each of which ended in an investment bust; the Bank of England's FPC says a sharper correction than July's remains possible. The market has already flinched: the Philadelphia Semiconductor Index (SOX) hit a record 14,635 on 22 June 2026, fell 21% in July, its worst month since October 2008, and closed at 10,779 on 23 October, 26% below the peak. The bet is that this is the first leg, not the last. A halving does not require the technology to fail; the internet worked and the Nasdaq still lost about three-quarters of its value from March 2000 to October 2002. It requires only that returns on roughly a trillion dollars a year of spending disappoint for a few quarters.",
@@ -3307,6 +3318,16 @@
         ],
         "from": 0.5,
         "to": 0.55
+      },
+      {
+        "date": "2026-12-07",
+        "change": "probability 0.55 → 0.57",
+        "reason": "FRED's NASDAQSOX series shows a new low since the last move: 8,408.59 on 20 November, 42.5% below the 14,634.72 record, then a rebound to 9,438.71 on 30 November and 9,362.48 on 4 December (36% below). The index lost 11.7% in November after 15.4% in October. A halving now needs a further 13% fall from the 20 November low. The capex and default signals have not fired (Nvidia guided Q4 data-center revenue up), so the move is small. A close at or below 7,317.36 before 1 January 2027 would grade the line early; that needs a 22% fall from the 4 December close in about three weeks.",
+        "sources": [
+          "https://fred.stlouisfed.org/series/NASDAQSOX"
+        ],
+        "from": 0.55,
+        "to": 0.57
       }
     ],
     "timing": "window",

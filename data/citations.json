@@ -1774,5 +1774,41 @@
     "tier": "trade",
     "status": "ok",
     "checked": "2026-11-30"
+  },
+  "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d": {
+    "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+    "publisher": "CISA",
+    "date": "2026-12-01",
+    "tier": "primary"
+  },
+  "https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/": {
+    "title": "CISA responding to 'numerous' AI-driven cyber incidents",
+    "publisher": "Federal News Network",
+    "date": "2026-12-01",
+    "tier": "quality-press"
+  },
+  "https://www.bls.gov/news.Release/empsit.htm": {
+    "title": "The Employment Situation — November 2026",
+    "publisher": "US Bureau of Labor Statistics",
+    "date": "2026-12-04",
+    "tier": "primary"
+  },
+  "https://www.downtoearth.org.in/climate-change/global-temperatures-cross-2c-november-2026-set-to-be-hottest-on-record": {
+    "title": "Global temperatures cross 2°C: November 2026 set to be hottest on record",
+    "publisher": "Down To Earth",
+    "date": "2026-12-03",
+    "tier": "trade"
+  },
+  "https://gcaptain.com/taiwan-condemns-post-election-chinese-coast-guard-patrol/": {
+    "title": "Taiwan condemns post-election Chinese coast guard patrol",
+    "publisher": "gCaptain",
+    "date": "2026-11-30",
+    "tier": "trade"
+  },
+  "https://247wallst.com/investing/2026/12/01/chip-stocks-just-fell-more-than-10-for-a-second-straight-month-a-first-since-2008/": {
+    "title": "Chip stocks just fell more than 10% for a second straight month, a first since 2008",
+    "publisher": "24/7 Wall St.",
+    "date": "2026-12-01",
+    "tier": "weak"
   }
 }
