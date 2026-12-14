@@ -335,5 +335,20 @@
       "https://gcaptain.com/taiwan-condemns-post-election-chinese-coast-guard-patrol/",
       "https://www.downtoearth.org.in/climate-change/global-temperatures-cross-2c-november-2026-set-to-be-hottest-on-record"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "kind": "checkin",
+    "headline": "US–China AI talks stall, labs get an auditor deadline; no lines moved",
+    "body": "No lines moved and none resolved. The US–China AI dialogue stalled: a planned round at the G20 in Miami fell through after Commerce's 17 November rule on Chinese firms' remote access to advanced chips, and the FY2027 NDAA text (H.R. 11244) folds in the Chip Security Act's export location-verification mandate, but the House rejected the rule to debate it 197–224 on 10 December; compute-verification-talks (50%) and the compute-treaty reading (0.0) hold, since unilateral chip tracking is not a negotiation. The White House AI task force set 31 December for six labs to hire external auditors, with no audit standard or completion date; labs-pace-the-frontier (55%) holds and Kalshi's safety-audit market's 57.5 → 68 rise matches that news. Watched, no change: the SOX closed 9,167.84 on 11 December after Broadcom's beat, still above the 20 November low of 8,408.59 (ai-equity-drawdown 57%); Microsoft asked Congress for a frontier AI safety law by mid-2027, with no bill or sponsor named (federal-ai-statute 65%); no preemption language found in the NDAA and no preemption bill passed a chamber (state-ai-laws-preempted 42%); Taiwan's defence ministry saw no sign of major PLA drills (taiwan-chip-supply-shock 15%); Reuters reports Russian AI-guided jet drones striking Kyiv but no UN, ICRC or SIPRI attribution (autonomous-weapons-at-scale 75%). Weak sources: everything this week is press or newsletters; the FT, the White House X statement, the House Clerk roll call and FRED did not open from the cloud, and the SOX figure comes from TechFlow.",
+    "touched": [],
+    "sources": [
+      "https://en.sedaily.com/world/2026/12/14/us-china-ai-talks-stall-as-washington-tightens-chip-curbs",
+      "https://www.vlsi.kr/en/ndaa-chip3-rule-197-224-factcheck-en/",
+      "https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord",
+      "https://www.techflowpost.com/en-US/article/36142/us-stocks-dec-12-oil-plunges-6-chip-stocks-rebound-broadcom-up-8-72",
+      "https://ppc.land/microsoft-wants-a-us-ai-safety-law-with-government-tests-by-mid-2027/",
+      "https://www.thestar.com.my/news/world/2026/12/11/ai-targeting-by-russian-drones-puts-ukrainians-in-greater-peril-experts-warn"
+    ]
   }
 ]

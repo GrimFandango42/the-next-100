@@ -1810,5 +1810,41 @@
     "publisher": "24/7 Wall St.",
     "date": "2026-12-01",
     "tier": "weak"
+  },
+  "https://en.sedaily.com/world/2026/12/14/us-china-ai-talks-stall-as-washington-tightens-chip-curbs": {
+    "title": "U.S.-China AI talks stall as Washington tightens chip curbs",
+    "publisher": "Seoul Economic Daily",
+    "date": "2026-12-14",
+    "tier": "quality-press"
+  },
+  "https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord": {
+    "title": "AI labs agree to hire external safety auditors by 31 December",
+    "publisher": "TNW",
+    "date": "2026-12-06",
+    "tier": "quality-press"
+  },
+  "https://www.techflowpost.com/en-US/article/36142/us-stocks-dec-12-oil-plunges-6-chip-stocks-rebound-broadcom-up-8-72": {
+    "title": "US stock market trends (December 12): Philadelphia Semiconductor Index rebounds 4.24%",
+    "publisher": "TechFlow",
+    "date": "2026-12-12",
+    "tier": "weak"
+  },
+  "https://www.vlsi.kr/en/ndaa-chip3-rule-197-224-factcheck-en/": {
+    "title": "NDAA chip controls fact check: House rule vote fails 197-224",
+    "publisher": "VLSI.kr",
+    "date": "2026-12-11",
+    "tier": "weak"
+  },
+  "https://ppc.land/microsoft-wants-a-us-ai-safety-law-with-government-tests-by-mid-2027/": {
+    "title": "Microsoft wants a US AI safety law, with government tests, by mid-2027",
+    "publisher": "PPC Land",
+    "date": "2026-12-08",
+    "tier": "trade"
+  },
+  "https://www.thestar.com.my/news/world/2026/12/11/ai-targeting-by-russian-drones-puts-ukrainians-in-greater-peril-experts-warn": {
+    "title": "AI targeting by Russian drones puts Ukrainians in greater peril, experts warn",
+    "publisher": "The Star (Reuters)",
+    "date": "2026-12-11",
+    "tier": "quality-press"
   }
 }
