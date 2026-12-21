@@ -350,5 +350,19 @@
       "https://ppc.land/microsoft-wants-a-us-ai-safety-law-with-government-tests-by-mid-2027/",
       "https://www.thestar.com.my/news/world/2026/12/11/ai-targeting-by-russian-drones-puts-ukrainians-in-greater-peril-experts-warn"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "kind": "checkin",
+    "headline": "Chip stocks rebound 21% off the low, Xi confirms the AI dialogue; no lines moved",
+    "body": "No lines moved and none resolved. The SOX closed 10,180.03 on 17 December after its biggest two-day gain since 2002 (+15.2%), about 21% above the 20 November low and 30% below the June record; the 20-day average daily move is 4.1%, the most since 2000, so ai-equity-drawdown holds at 57%. Polymarket's 'AI bubble burst by June 2027' market resolved yes on 16 December (three of its six stress events, among them Nvidia down 50%); that is the market's result, not the line's, whose test is a 50% SOX close in 2027–2030. At the G20 in Miami Xi confirmed the US–China AI dialogue and China's readout says both sides agreed to cooperate on chips, but there is no joint statement and no monitoring on the table (compute-verification-talks 50%, compute-treaty 0.0). BLS put unemployment for recent bachelor's graduates at 13.8% in December 2025, not comparable with earlier October surveys (entry-level-hiring-contracts 85%); no preemption bill passed a chamber (state-ai-laws-preempted 42%); no new CISA advisory or PLA exercise found (ai-cyberattack-infrastructure 80%, taiwan-chip-supply-shock 15%). Weak sources: the SOX figures and Miami readouts are press; FRED and Epoch did not open from the cloud.",
+    "touched": [],
+    "sources": [
+      "https://www.ideal-investisseur.fr/en/stocks-cryptocurrencies/wall-street-semiconductor-stocks-record-biggest-two-day-gain-since-2002-34289.html",
+      "https://cryptobriefing.com/semiconductor-index-most-volatile-since-2000",
+      "https://fourweekmba.com/ai-xi-confirms-us-china-ai-dialogue-2-days-after-a-stall-report/",
+      "https://www.newstribune.com/news/2026/dec/17/china-says-trump-vowed-to-cooperate-on-chips-at/",
+      "https://www.bls.gov/news.release/archives/hsgec_12162026.htm"
+    ]
   }
 ]

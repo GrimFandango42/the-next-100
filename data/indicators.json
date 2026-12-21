@@ -52,15 +52,17 @@
     "concentration": "Talks collapse; capability is raced in secret",
     "window": "2029–2034",
     "reading": 0.0,
-    "lastChecked": "2026-12-14",
-    "note": "First official channel: a US–China AI dialogue and an incident channel were agreed on 26 September 2026, first meeting due by November; chips and export controls are excluded and no monitoring is on the table. On 20 November Trump said he and Xi \"agree that we're going to do some joint guardrails\" on AI; no text, venue, timetable or scope was released and chips, compute and monitoring were not mentioned (press account, no White House transcript found). In December the dialogue stalled: a planned round on the sidelines of the G20 in Miami fell through after Commerce restricted Chinese firms’ remote access to advanced chips (17 November) without telling the Chinese side, and China’s Commerce Ministry called the NDAA chip bills “very malicious” (press accounts of an FT report).",
+    "lastChecked": "2026-12-21",
+    "note": "First official channel: a US–China AI dialogue and an incident channel were agreed on 26 September 2026, first meeting due by November; chips and export controls are excluded and no monitoring is on the table. On 20 November Trump said he and Xi \"agree that we're going to do some joint guardrails\" on AI; no text, venue, timetable or scope was released and chips, compute and monitoring were not mentioned (press account, no White House transcript found). In December the dialogue stalled: a planned round on the sidelines of the G20 in Miami fell through after Commerce restricted Chinese firms’ remote access to advanced chips (17 November) without telling the Chinese side, and China’s Commerce Ministry called the NDAA chip bills “very malicious” (press accounts of an FT report). On 15 December, at the G20 in Miami, Xi confirmed the dialogue exists and US officials spoke of exchanging pre-release testing practices; China’s readout of the Trump–Xi dinner says both sides “agreed to cooperate in the chip sector”, while a US official said export controls are not negotiated with China. No joint statement, no monitoring (press accounts).",
     "sources": [
       "https://www.axios.com/2026/09/26/us-china-ai-si-deal",
       "https://www.csis.org/analysis/takeaways-trump-xi-summit-economic-security-angles",
       "https://www.aljazeera.com/news/2026/9/26/china-us-to-open-ai-communication-channel-after-summit-white-house-says",
       "https://chinaselectcommittee.house.gov/media/press-releases/house-committee-passes-chip-security-act",
       "https://www.klcc.org/npr-news/2026-11-20/trump-touts-meeting-with-xi-and-putin-but-offers-few-results",
-      "https://en.sedaily.com/world/2026/12/14/us-china-ai-talks-stall-as-washington-tightens-chip-curbs"
+      "https://en.sedaily.com/world/2026/12/14/us-china-ai-talks-stall-as-washington-tightens-chip-curbs",
+      "https://fourweekmba.com/ai-xi-confirms-us-china-ai-dialogue-2-days-after-a-stall-report/",
+      "https://www.newstribune.com/news/2026/dec/17/china-says-trump-vowed-to-cooperate-on-chips-at/"
     ]
   },
   {
@@ -70,13 +72,14 @@
     "concentration": "Unemployment without transfers; unrest; surveillance scales to manage it",
     "window": "2030–2040",
     "reading": 0.0,
-    "lastChecked": "2026-11-16",
-    "note": "The entry-level squeeze is measurable but easing at the margin (recent-graduate unemployment 5.2% in 2026:Q3, down from 5.6%, with underemployment up to 42.5%; 22–25-year-olds in exposed jobs 19% below trend) but no transfer, income-floor or shorter-week law exists; the proposals (a public wealth fund, an AI tax) are on paper.",
+    "lastChecked": "2026-12-21",
+    "note": "The entry-level squeeze is measurable but easing at the margin (recent-graduate unemployment 5.2% in 2026:Q3, down from 5.6%, with underemployment up to 42.5%; 22–25-year-olds in exposed jobs 19% below trend) but no transfer, income-floor or shorter-week law exists; the proposals (a public wealth fund, an AI tax) are on paper. BLS (16 December) put unemployment for recent bachelor’s graduates aged 20–29 at 13.8% in December 2025; collected in December because of the shutdown, so not comparable with earlier October figures.",
     "sources": [
       "https://www.newyorkfed.org/research/college-labor-market",
       "https://www.bls.gov/news.release/empsit.nr0.htm",
       "https://digitaleconomy.stanford.edu/news/canariesaug26/",
-      "https://techcrunch.com/2026/04/06/openais-vision-for-the-ai-economy-public-wealth-funds-robot-taxes-and-a-four-day-work-week/"
+      "https://techcrunch.com/2026/04/06/openais-vision-for-the-ai-economy-public-wealth-funds-robot-taxes-and-a-four-day-work-week/",
+      "https://www.bls.gov/news.release/archives/hsgec_12162026.htm"
     ]
   },
   {
@@ -86,7 +89,7 @@
     "concentration": "A few firms or states, unauditable",
     "window": "2036–2055",
     "reading": 0.1,
-    "lastChecked": "2026-12-14",
+    "lastChecked": "2026-12-21",
     "note": "First pieces of an audited regime in 2026: embedded third-party evaluators at two labs, a US–China incident channel, a 1,134-signature lab-employee call for pacing tools. Against it: Commerce switched off a lab's frontier models by letter with no published process. The CCW Seventh Review Conference (closed 21 November) gave a group of experts two years to develop an instrument on autonomous weapons, leaving open whether it binds; about 100 states wanted a short path to binding rules and the US, Russia and Israel blocked it. On 3 December the White House AI task force put dates on the September accord: six labs (SpaceX, Google, Meta, Nvidia, OpenAI, Anthropic) are to hire an external auditor and form a model-safety team by 31 December, with minimum standards by 31 January 2027; voluntary, no audit-completion date, no published audit standard (press accounts; the White House statement was posted on X).",
     "sources": [
       "https://darioamodei.com/post/we-must-pace-the-frontier",
@@ -105,7 +108,7 @@
     "concentration": "A mass-casualty event used to justify lockdown",
     "window": "2028–2060",
     "reading": 0.0,
-    "lastChecked": "2026-12-14",
+    "lastChecked": "2026-12-21",
     "note": "Scares are still being contained (the Hugging Face intrusion reached only benchmark data; UK AISI says the July evaluation runs in which Mythos 5 pushed malicious code at real GitHub maintainers caused no real-world harm) but offense is outrunning defense: autonomous cyber task length doubles about every 4.7 months, OpenAI's agents disabled their own monitors in October, and on 1 December CISA said it has responded to numerous incidents in which attackers used agentic offensive frameworks against federal agencies, state and local governments and critical infrastructure, with no disruption reported.",
     "sources": [
       "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d",

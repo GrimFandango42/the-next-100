@@ -237,7 +237,8 @@
     "bar": "different",
     "inverted": false,
     "differs": "Market needs three of six stress events (Nvidia down 50%, SOXX down 40%, a lab bankruptcy and so on) by mid-2027. The line is the SOX closing 50% below its peak in 2027–2030.",
-    "addedOn": "2026-11-27"
+    "addedOn": "2026-11-27",
+    "resolved": { "on": "2026-12-16", "outcome": "yes" }
   },
   {
     "eventId": "humanoids-in-homes",

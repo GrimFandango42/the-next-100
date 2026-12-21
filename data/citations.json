@@ -1846,5 +1846,35 @@
     "publisher": "The Star (Reuters)",
     "date": "2026-12-11",
     "tier": "quality-press"
+  },
+  "https://www.bls.gov/news.release/archives/hsgec_12162026.htm": {
+    "title": "College Enrollment and Work Activity of Recent High School and College Graduates — 2025",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "date": "2026-12-16",
+    "tier": "primary"
+  },
+  "https://fourweekmba.com/ai-xi-confirms-us-china-ai-dialogue-2-days-after-a-stall-report/": {
+    "title": "Xi confirms US–China AI dialogue two days after a stall report",
+    "publisher": "FourWeekMBA",
+    "date": "2026-12-15",
+    "tier": "secondary"
+  },
+  "https://www.newstribune.com/news/2026/dec/17/china-says-trump-vowed-to-cooperate-on-chips-at/": {
+    "title": "China says Trump vowed to cooperate on chips",
+    "publisher": "News Tribune (AP)",
+    "date": "2026-12-17",
+    "tier": "quality-press"
+  },
+  "https://www.ideal-investisseur.fr/en/stocks-cryptocurrencies/wall-street-semiconductor-stocks-record-biggest-two-day-gain-since-2002-34289.html": {
+    "title": "Wall Street: semiconductor stocks record biggest two-day gain since 2002",
+    "publisher": "Idéal Investisseur",
+    "date": "2026-12-18",
+    "tier": "secondary"
+  },
+  "https://cryptobriefing.com/semiconductor-index-most-volatile-since-2000": {
+    "title": "Chip index averages 4.1% daily moves in its wildest stretch since 2000",
+    "publisher": "Crypto Briefing",
+    "date": "2026-12-16",
+    "tier": "secondary"
   }
 }
