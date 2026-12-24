@@ -39,7 +39,7 @@ export async function checkDrawers(p, dev, errs, { shots = true } = {}) {
       const chart = h?.querySelector(".odds-chart");
       const rect = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; };
       return {
-        pageOver: document.documentElement.scrollWidth - innerWidth,
+        pageOver: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         sheetOver: sheet.scrollWidth - sheet.clientWidth,
         hasChart: !!chart,
         sheet: rect(sheet),

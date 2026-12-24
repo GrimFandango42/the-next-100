@@ -24,24 +24,15 @@ Fix what you broke. If it already failed on `main`, say so by name in the pull r
 
 ## 2. Browser sweeps (when the change touches `src/`, `index.html`, `public/` or anything a page draws)
 
-Serve the build, then run all three sweeps side by side:
-
 ```bash
-npm run build
-node node_modules/vite/bin/vite.js preview --port 4174 --strictPort > /tmp/next100-preview.log 2>&1 & PREVIEW=$!
-sleep 1; kill -0 $PREVIEW || echo "STOP: port 4174 is taken, so the sweeps would test an old build"
-timeout 20 bash -c 'until curl -sf http://localhost:4174/ >/dev/null; do sleep 0.3; done'
-export PW_CHROMIUM="${PW_CHROMIUM:-${CHROME_PATH:-}}"     # a cloud session sets CHROME_PATH; empty = Playwright's own browser
-node qa/book.mjs http://localhost:4174/ & B=$!
-node qa/overflow.mjs http://localhost:4174/ & O=$!
-node qa/views.mjs http://localhost:4174/ & V=$!
-wait $B; echo "book $?"; wait $O; echo "overflow $?"; wait $V; echo "views $?"
-kill $PREVIEW     # started without npx, so this stops the server itself
+bash .claude/skills/verify/sweeps.sh
 ```
+
+It builds, serves the result on port 4174, runs `qa/book.mjs`, `qa/overflow.mjs` and `qa/views.mjs` side by side and stops the server. If it prints `STOP`, nothing was tested.
 
 Exit 0 is not enough for `book` and `overflow`; read what they print. In `book`, `errs` must be `[]`, `sheet` true and both `sw` numbers the width of the screen: 1440 for `d`, 390 for `m`. Two equal but larger numbers mean the page scrolls sideways. In `overflow`, "worst extra width" and "explore" must be 0. Only `views` fails by itself on everything it checks.
 
-Then open the screenshots in `qa/out/` for the pages you changed, desktop (`d-`) and phone (`m-`), and look at them. Look for anything cut off at the right edge: the book clips content that is too wide, so no sweep reports it. What clean output looks like is in `qa/README.md`. If the web-font host is blocked, run `qa/views.mjs` with `--block-fonts`.
+Then open the screenshots in `qa/out/` for the pages you changed, desktop (`d-`) and phone (`m-`), and look at them. Look for anything cut off at the right edge: the book clips content that is too wide, so no sweep reports it. What clean output looks like is in `qa/README.md`. If the web-font host is blocked, add `--block-fonts`; only `views` excuses the missing fonts.
 
 No browser in this session? Say "browser sweeps not run" in the pull request and leave it a draft. Do not report the change as verified.
 
