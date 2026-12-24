@@ -55,7 +55,7 @@ The page draws one figure from data. Which one is chosen in `src/components/Figu
 
 ### `history[]` — a revision
 
-`{ date, change, reason, sources[], from?, to? }`. `from`/`to` are set when the change moved the probability, so the track record can see every move. `sources` are URLs that were actually opened; each should have an entry in `citations.json`.
+`{ date, change, reason, sources[], from?, to? }`. `from`/`to` are set when the change moved the probability, so the track record can see every move. `sources` are `https://` URLs that were actually opened (the validator refuses any other kind of link, here and in every other data file); each should have an entry in `citations.json`.
 
 ## `metrics.json`
 
