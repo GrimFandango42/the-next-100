@@ -199,7 +199,10 @@ summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outli
 .cm-dot.unscored{fill:none;stroke:var(--d);stroke-width:1.5}
 .cm-dot.out{opacity:.13}
 .cm-ring{fill:none;stroke:var(--fg);stroke-width:2;pointer-events:none}
-.century-map .cm-readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;min-height:68px;margin-top:10px;padding:10px 14px;text-align:left;border-radius:10px;border-color:var(--line);background:var(--panel);color:var(--fg)}
+.century-map .cm-readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;align-content:center;width:100%;min-height:84px;margin-top:10px;padding:10px 14px;text-align:left;border-radius:10px;border-color:var(--line);background:var(--panel);color:var(--fg)}
+/* Room for the longest title, so the chart does not move under a finger as the bar below it changes. */
+.century-map.strip .cm-readout{min-height:68px}.century-map.narrow .cm-readout{min-height:124px}
+@media(max-width:340px){.century-map.narrow .cm-readout{min-height:142px}}
 .century-map .cm-readout:hover{border-color:var(--accent)}
 .cm-title{font-weight:600;font-size:15px;line-height:1.3}
 .cm-meta{grid-row:2;font-size:13px;color:var(--muted)}.cm-meta i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--d);margin-right:7px}.cm-meta b{color:var(--fg);font-weight:500}

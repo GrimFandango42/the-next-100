@@ -87,12 +87,15 @@ export function editedSince(events: readonly ForecastEvent[], since: string): Ed
 
 export interface CheckinMoves { date: string; moves: { event: ForecastEvent; from: number; to: number; reason: string }[] }
 
-/** Every check-in, oldest first, with the odds that moved on that day. A check-in with an empty list held every line. */
+/**
+ * Every check-in, oldest first, with the odds that moved in it: on its day, or since the check-in before it, so a revision
+ * made between two check-ins is not lost. An empty list held every line.
+ */
 export function movesByCheckin(events: readonly ForecastEvent[], checkins: readonly string[]): CheckinMoves[] {
-  return checkins.map((date) => ({
+  return checkins.map((date, i) => ({
     date,
     moves: events
-      .flatMap((event) => event.history.filter((h) => h.date === date && h.from != null && h.to != null && points(h.from) !== points(h.to)).map((h) => ({ event, from: h.from as number, to: h.to as number, reason: firstSentence(h.reason) })))
+      .flatMap((event) => event.history.filter((h) => h.date <= date && (i === 0 || h.date > checkins[i - 1]) && h.from != null && h.to != null && points(h.from) !== points(h.to)).map((h) => ({ event, from: h.from as number, to: h.to as number, reason: firstSentence(h.reason) })))
       .sort((a, b) => Number(b.to > b.from) - Number(a.to > a.from) || Math.abs(b.to - b.from) - Math.abs(a.to - a.from) || a.event.title.localeCompare(b.event.title)),
   }));
 }

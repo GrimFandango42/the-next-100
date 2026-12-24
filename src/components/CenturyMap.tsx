@@ -41,6 +41,7 @@ export default function CenturyMap({ events = data.events, shown, legend = false
     if (i >= 0) setPicked(dots[i].event.id);
   };
   const key = (ev: KeyboardEvent) => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // the browser's own shortcuts, such as Alt+Left for Back
     const i = visible.indexOf(at);
     const to = ev.key === "ArrowRight" || ev.key === "ArrowUp" ? i + 1 : ev.key === "ArrowLeft" || ev.key === "ArrowDown" ? i - 1 : ev.key === "Home" ? 0 : ev.key === "End" ? visible.length - 1 : null;
     if (ev.key === "Enter") { ev.preventDefault(); select(at.event.id); }
@@ -51,7 +52,7 @@ export default function CenturyMap({ events = data.events, shown, legend = false
   const fork = yearX(data.meta.hinge.resolvesBy, s), base = oddsY(0, s);
   const color = (e: ForecastEvent) => DOMAIN_META[e.domain].color;
   return (
-    <div className="century-map" ref={box}>
+    <div className={"century-map" + (s === MAP_NARROW ? " narrow" : strip ? " strip" : "")} ref={box}>
       <svg ref={svg} viewBox={`0 0 ${s.w} ${s.h}`} tabIndex={0} role="slider" aria-label="Every line by year and odds. Arrow keys move through them in date order; Enter opens one."
         aria-valuemin={1} aria-valuemax={visible.length} aria-valuenow={visible.indexOf(at) + 1} aria-valuetext={`${at.event.title}, ${when(at.event)}, ${oddsOf(at.event)}`}
         onKeyDown={key} onPointerDown={(ev: PointerEvent) => { mouse.current = ev.pointerType === "mouse"; }} onPointerMove={(ev: PointerEvent) => { if (ev.pointerType === "mouse") pick(ev); }}

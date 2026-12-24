@@ -305,6 +305,8 @@ test("check-in strip: each check-in lists its own moves, and one that held every
   const events = [ev("a-line", { probability: 0.6, history: [move("2026-11-09", 0.5, 0.55), move("2026-11-23", 0.55, 0.6)] }), ev("b-line", { probability: 0.4, history: [move("2026-11-09", 0.5, 0.4)] })];
   const got = movesByCheckin(events, ["2026-11-09", "2026-11-16", "2026-11-23"]);
   assert.deepEqual(got.map((c) => c.moves.map((m) => m.event.id)), [["a-line", "b-line"], [], ["a-line"]]);
+  const between = [ev("c-line", { probability: 0.6, history: [move("2026-11-11", 0.5, 0.6), move("2026-11-24", 0.6, 0.7)] })];
+  assert.deepEqual(movesByCheckin(between, ["2026-11-09", "2026-11-16", "2026-11-23"]).map((c) => c.moves.length), [0, 1, 0], "a move between check-ins counts in the next one, and one after the last waits");
   const html = render(<ThisWeek events={events} changelog={[log("2026-11-09"), log("2026-11-16"), log("2026-11-23"), log("2026-11-30")]} links={[]} rows={[]} lastSeen="2026-11-30" />);
   assert.match(html, /3 moves in 4 check-ins; 2 held every line/);
   assert.match(html, /Last to move, Nov 23/);
