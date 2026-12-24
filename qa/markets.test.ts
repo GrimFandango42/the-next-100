@@ -200,15 +200,31 @@ test("mergeRows: duplicates inside one batch collapse to the first; output is so
 
 // ----------------------------------------------------------------------------------------------------------- validation
 
-test("seed: 23 links, 19 primary, 19 distinct primary events; data/markets.json is the same list and the same text", () => {
+test("seed: 23 links, 19 primary, 19 distinct primary events; data/markets.json is the same list, apart from results recorded since", () => {
   assert.equal(seed.length, 23);
   const primaries = seed.filter((l) => l.primary);
   assert.equal(primaries.length, 19);
   assert.equal(new Set(primaries.map((l) => l.eventId)).size, 19);
-  const data = json(resolve(repo, "data/markets.json"));
-  assert.deepEqual(data, json(resolve(fx, "links-seed.json")));
-  assert.equal(lf(stringifyLinks(seed)), lf(readFileSync(resolve(repo, "data/markets.json"), "utf8")), "the writer reproduces the committed file exactly");
+  const data = json(resolve(repo, "data/markets.json")) as J[];
+  // markets:pull adds `resolved` to a link when its market settles (CHECKIN.md, "Prediction markets"); nothing else may differ from the seed.
+  const withoutResults = data.map(({ resolved: _result, ...rest }) => rest);
+  assert.deepEqual(withoutResults, json(resolve(fx, "links-seed.json")));
+  for (const path of ["data/markets.json", "qa/fixtures/markets/links-seed.json"]) {
+    const text = readFileSync(resolve(repo, path), "utf8");
+    assert.equal(lf(stringifyLinks(MarketLinks.parse(JSON.parse(text)))), lf(text), `the writer reproduces ${path} exactly`);
+  }
   assert.deepEqual(validateLinks(data, eventIds), []);
+  const links = MarketLinks.parse(data);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const l of links) {
+    if (!l.resolved) continue;
+    const { on } = l.resolved, day = new Date(`${on}T00:00:00Z`);
+    assert.ok(!Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === on, `${l.eventId}: ${on} is not a calendar date`);
+    assert.ok(on >= l.addedOn && on <= today, `${l.eventId}: settled on ${on}, outside ${l.addedOn} (link added) to ${today} (today, UTC)`);
+  }
+  // A recorded result is part of the record: it stays as written.
+  const bubble = links.find((l) => l.venue === "polymarket" && l.market.slug === "ai-bubble-burst-by-june-30-2027");
+  assert.deepEqual(bubble?.resolved, { on: "2026-12-16", outcome: "yes" });
   for (const l of seed) assert.ok(l.differs.length > 20 && l.label.length > 5);
 });
 
