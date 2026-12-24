@@ -5,10 +5,12 @@
  * Run: node --import tsx --test qa/views.test.tsx
  */
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MarketLinks } from "../scripts/markets-schema";
+import { MAP_NARROW, MAP_STRIP, MAP_STRIP_MID, MAP_WIDE, mapDots, mapSizeFor, nearestDot, oddsY } from "../src/century";
 import ThisWeek from "../src/components/ThisWeek";
 import OddsView from "../src/components/OddsView";
 import { data } from "../src/data";
@@ -16,7 +18,7 @@ import type { HistoryRow, MarketLink } from "../src/markets";
 import { defaultView, hashFor, parseHash } from "../src/route";
 import { ChangelogEntry, ForecastEvent } from "../src/schema";
 import { StoreProvider } from "../src/store";
-import { NO_FILTERS, checkinDates, comingDue, dueYear, filterRows, firstSentence, gapMoves, gradedOn, latestCheckin, movesSince, oddsRows, resolvedSince, signedPoints, sinceFor, sortRows } from "../src/views";
+import { NO_FILTERS, checkinDates, comingDue, dueYear, editedSince, filterRows, firstSentence, gapMoves, gradedOn, latestCheckin, movesByCheckin, movesSince, oddsRows, resolvedSince, signedPoints, sinceFor, sortRows, splitLineIds } from "../src/views";
 
 Object.defineProperty(globalThis, "location", { value: new URL("https://forecast.test/"), configurable: true });
 
@@ -278,4 +280,56 @@ test("Odds: a linked market draws its own line beside the forecast", () => {
   assert.equal((html.match(/data-series="market"/g) ?? []).length, 1);
   assert.match(html, /class="c-market mono"[^>]*>25%</);
   assert.match(html, /class="pill match-close"/);
+});
+
+// --------------------------------------------------------------------------------------------- map, strip and notes
+
+test("century map: every real line has one dot inside the plot, none covers another, and the odds are never nudged", () => {
+  for (const s of [MAP_WIDE, MAP_STRIP, MAP_STRIP_MID, MAP_NARROW]) {
+    const dots = mapDots(data.events, s);
+    assert.equal(new Set(dots.map((d) => d.event.id)).size, data.events.length);
+    dots.forEach((d, i) => {
+      assert.ok(d.x >= s.left && d.x <= s.w - s.right + 1, `${d.event.id} is inside the plot`);
+      if (d.scored) assert.equal(d.y, oddsY(d.event.probability!, s), d.event.id);
+      for (const o of dots.slice(i + 1)) assert.ok(Math.hypot(d.x - o.x, d.y - o.y) >= s.r * 2, `${d.event.id} covers ${o.event.id}`);
+      assert.equal(nearestDot(dots, d.x, d.y), i);
+    });
+  }
+  const dots = mapDots(data.events, MAP_WIDE);
+  assert.equal(dots[nearestDot(dots, dots[0].x, dots[0].y, new Set([dots[5].event.id]))].event.id, dots[5].event.id, "a filtered-out dot cannot be picked");
+  assert.equal(nearestDot(dots, 0, 0, new Set()), -1);
+  for (const strip of [true, false]) for (let w = 330; w <= 1240; w += 10) assert.ok((12 * w) / mapSizeFor(w, strip).w >= 9.7, `labels are readable at ${w}px`);
+});
+
+test("check-in strip: each check-in lists its own moves, and one that held everything is an empty column", () => {
+  const events = [ev("a-line", { probability: 0.6, history: [move("2026-11-09", 0.5, 0.55), move("2026-11-23", 0.55, 0.6)] }), ev("b-line", { probability: 0.4, history: [move("2026-11-09", 0.5, 0.4)] })];
+  const got = movesByCheckin(events, ["2026-11-09", "2026-11-16", "2026-11-23"]);
+  assert.deepEqual(got.map((c) => c.moves.map((m) => m.event.id)), [["a-line", "b-line"], [], ["a-line"]]);
+  const between = [ev("c-line", { probability: 0.6, history: [move("2026-11-11", 0.5, 0.6), move("2026-11-24", 0.6, 0.7)] })];
+  assert.deepEqual(movesByCheckin(between, ["2026-11-09", "2026-11-16", "2026-11-23"]).map((c) => c.moves.length), [0, 1, 0], "a move between check-ins counts in the next one, and one after the last waits");
+  const html = render(<ThisWeek events={events} changelog={[log("2026-11-09"), log("2026-11-16"), log("2026-11-23"), log("2026-11-30")]} links={[]} rows={[]} lastSeen="2026-11-30" />);
+  assert.match(html, /3 moves in 4 check-ins; 2 held every line/);
+  assert.match(html, /Last to move, Nov 23/);
+});
+
+test("check-in notes: a line id becomes its line, other hyphenated words stay, and the text is otherwise unchanged", () => {
+  const events = [ev("the-line"), ev("the-line-two")];
+  const text = "so the-line-two holds; the-line (15%), a well-known two-day gain, x-the-line and the-line-three.";
+  const parts = splitLineIds(text, events);
+  assert.deepEqual(parts.filter((p) => typeof p !== "string").map((p) => (p as ForecastEvent).id), ["the-line-two", "the-line"]);
+  assert.equal(parts.map((p) => (typeof p === "string" ? p : p.id)).join(""), text);
+});
+
+test("a line added or reworded since the last visit is listed even when no odds moved", () => {
+  const note = (date: string, change: string) => ({ date, change, reason: "Because.", sources: [] });
+  const events = [ev("old-line", { history: [note("2026-11-09", "test reworded")] }), ev("new-line", { history: [note("2026-11-23", "added"), note("2026-11-24", "window moved")] }), ev("moved-line", { history: [move("2026-11-23", 0.5, 0.6)] })];
+  assert.deepEqual(editedSince(events, "2026-11-16").map((x) => [x.event.id, x.change, x.count]), [["new-line", "window moved", 2]]);
+  const html = render(<ThisWeek events={events} changelog={[log("2026-11-09"), log("2026-11-16"), log("2026-11-30")]} links={[]} rows={[]} lastSeen="2026-11-16" />);
+  assert.match(html, /data-card="edited"[\s\S]*window moved \(and 1 more\)/);
+});
+
+test("no source file uses a regex lookbehind: Safari before 16.4 would show a blank page", () => {
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f));
+  assert.ok(files.length > 20);
+  for (const f of files) assert.doesNotMatch(readFileSync(`src/${f}`, "utf8"), /\(\?<[!=]/, f);
 });

@@ -5,6 +5,7 @@ import { MARKET_HISTORY, MARKET_LINKS, dayNum, shortDate, venueName, type Foreca
 import { DOMAIN_META, type Domain, type ForecastEvent } from "../schema";
 import { useStore } from "../store";
 import { FIRST_DIR, NO_FILTERS, SOON_YEARS, SORT_LABEL, activeFilterCount, filterRows, oddsRows, pct, signedPoints, sortRows, type Filters, type OddsRow, type SortDir, type SortKey } from "../views";
+import CenturyMap from "./CenturyMap";
 import { when } from "./StoryJourney";
 
 const todayIso = (): string => new Date().toISOString().slice(0, 10);
@@ -177,6 +178,7 @@ export default function OddsView({ events = data.events, links = MARKET_LINKS, r
           ? <button type="button" className="sheet-open" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>Sort and filter{n > 0 ? ` · ${n}` : ""}</button>
           : <FilterChips filters={filters} setFilters={setFilters} thisYear={thisYear} />}
       </div>
+      {shown.length > 0 && <CenturyMap strip events={events} shown={new Set(shown.map((r) => r.event.id))} />}
       <p className="odds-count" role="status">{shown.length === all.length ? `All ${all.length} lines` : `${shown.length} of ${all.length} lines`}{narrow ? ` · sorted by ${SORT_LABEL[sort.key].toLowerCase()} ${sort.dir === "asc" ? "↑" : "↓"}` : ""}</p>
       {shown.length === 0 ? <p className="odds-empty">No line matches. <button type="button" className="ghost" onClick={() => setFilters(NO_FILTERS)}>Clear the filters</button></p>
         : narrow ? <List rows={shown} d0={d0} d1={d1} onOpen={select} /> : <Table rows={shown} sort={sort} setSort={setSort} d0={d0} d1={d1} onOpen={select} />}

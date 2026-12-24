@@ -26,8 +26,8 @@ test("all in-page destinations exist and no HTML/SVG ids collide",()=>{
   const html=render();
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,"Duplicate anchor or SVG definition");
-  // Evidence is owned by App rather than the book component.
-  const destinations=new Set([...ids,"explore"]);
+  // Evidence and the other two views are owned by App rather than the book component.
+  const destinations=new Set([...ids,"explore","week","odds"]);
   for(const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(destinations.has(m[1]),`Missing anchor: ${m[1]}`);
 });
 

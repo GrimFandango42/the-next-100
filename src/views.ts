@@ -72,6 +72,41 @@ export function movesSince(events: readonly ForecastEvent[], since: string): Mov
   return out.sort((a, b) => Math.abs(b.to - b.from) - Math.abs(a.to - a.from) || a.event.title.localeCompare(b.event.title));
 }
 
+export interface Edit { event: ForecastEvent; date: string; change: string; count: number }
+
+/** Lines changed after `since` in some way other than their odds (a new line, a reworded test, a shifted window), newest first. */
+export function editedSince(events: readonly ForecastEvent[], since: string): Edit[] {
+  return events
+    .flatMap((event) => {
+      const hs = event.history.filter((h) => h.date > since && !(h.from != null && h.to != null)).sort((a, b) => byDate(a.date, b.date));
+      const last = hs.at(-1);
+      return last ? [{ event, date: last.date, change: last.change, count: hs.length }] : [];
+    })
+    .sort((a, b) => byDate(b.date, a.date) || a.event.title.localeCompare(b.event.title));
+}
+
+export interface CheckinMoves { date: string; moves: { event: ForecastEvent; from: number; to: number; reason: string }[] }
+
+/**
+ * Every check-in, oldest first, with the odds that moved in it: on its day, or since the check-in before it, so a revision
+ * made between two check-ins is not lost. An empty list held every line.
+ */
+export function movesByCheckin(events: readonly ForecastEvent[], checkins: readonly string[]): CheckinMoves[] {
+  return checkins.map((date, i) => ({
+    date,
+    moves: events
+      .flatMap((event) => event.history.filter((h) => h.date <= date && (i === 0 || h.date > checkins[i - 1]) && h.from != null && h.to != null && points(h.from) !== points(h.to)).map((h) => ({ event, from: h.from as number, to: h.to as number, reason: firstSentence(h.reason) })))
+      .sort((a, b) => Number(b.to > b.from) - Number(a.to > a.from) || Math.abs(b.to - b.from) - Math.abs(a.to - a.from) || a.event.title.localeCompare(b.event.title)),
+  }));
+}
+
+/** Check-in notes name lines by id. This splits a note into plain text and the lines it names, so the page can show titles. */
+export function splitLineIds(text: string, events: readonly ForecastEvent[]): (string | ForecastEvent)[] {
+  const byId = new Map(events.map((e) => [e.id, e]));
+  // Whole hyphenated words, looked up one by one. No lookbehind: Safari before 16.4 cannot parse one, and the page would be blank.
+  return text.split(/([\w-]+)/).map((part, i) => (i % 2 && part.includes("-") ? byId.get(part) ?? part : part)).filter((p) => p !== "");
+}
+
 const GRADE_WORDS = /\b(status|grade[ds]?|graded|resolved|happened|early|late|partial|missed|retired)\b/i;
 
 /**

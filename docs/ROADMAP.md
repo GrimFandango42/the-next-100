@@ -13,7 +13,7 @@ Principles that outrank anything below: three views (This week, Odds, the book) 
 
 **Visuals**
 - **One figure vocabulary.** Seven figure kinds plus six exhibit types plus two signature exhibits is three visual grammars. Fold them into one: every page gets a *figure* (data) and, where it helps, a *stage strip* (the explainer tabs), with the same kicker, caption and source line. *Done when:* `Figure.tsx` is the only entry point and the caption format is identical on every page.
-- **The phone first screen.** Title, one sentence, the figure, the odds — in that order, inside the first 100svh, on every page. The ladders and bars already fit; the curves and exhibits sometimes don't. *Done when:* the sweep reports the figure's top edge above the fold on iPhone SE for all 55 pages.
+- **The phone first screen.** Title, one sentence, the odds, the figure — in that order, inside the first 100svh, on every page. The odds are there on every page at 390 × 844; the longest titles still push the figure down on small phones. *Done when:* the sweep reports the figure's top edge above the fold on iPhone SE for all 55 pages.
 
 **Interaction**
 - **The branch flip should feel like a flip.** Changing the path on the fork page re-renders twenty figures and a table; nothing tells you what changed. Animate the numbers that move (CountUp on the differs table, curve morphs on the metric figures) and show a one-line "on this path: …" under the odds of each branch-aware line. *Done when:* flipping on any page produces visible motion on that page.
@@ -41,7 +41,7 @@ Principles that outrank anything below: three views (This week, Odds, the book) 
 
 **Consumption**
 - **A weekly digest that writes itself.** The check-in already writes a changelog entry; render the latest as a short, shareable page (`/this-week`) and an RSS/Atom feed. *Done when:* the feed validates and the Monday check-in populates it with no extra step.
-- **Return visits.** The "what changed since you were here" digest exists; make it the thing a returning reader sees first (a one-line banner on the cover when their stored edition is older). *Done when:* a returning reader sees the count of changed lines before scrolling.
+- **Return visits.** This week lists what moved, resolved or otherwise changed since the last visit, and a returning reader opens there; add the same for one who opens the book from a link (a one-line banner on the cover when their stored edition is older). *Done when:* a returning reader sees the count of changed lines before scrolling.
 
 ## Later (2027)
 
