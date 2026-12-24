@@ -29,3 +29,9 @@ A living, self-grading forecast of 2026–2200. Public site at https://thenext10
 - Checkout `/srv/thenext100/repo`, site root `/srv/thenext100/site`, timer `thenext100-update.timer`, log `/srv/thenext100/update.log`.
 - The server's address and login are not in this repository.
 - `systemctl reload caddy` has hung before; use `sudo caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile`.
+
+## Before you start, and before you say done
+- Read `docs/PRODUCT.md` before adding or cutting anything, `docs/DESIGN.md` before changing what a reader sees, and `docs/SECURITY.md` before touching `deploy/`, dependencies or anything fetched from outside.
+- Run the `verify` skill (`.claude/skills/verify/SKILL.md`) before opening or updating a pull request, and paste its `PASS`/`FAIL` lines there.
+- A cloud session needs nothing from anyone's computer: `npm ci` is the whole set-up, there are no secrets, and a merge to `main` deploys itself. The two exceptions are `scripts/make-art.mjs` (needs a key) and `npm run sources:check` (needs open network).
+- One branch and one pull request per task. The weekly check-in is the only thing that commits straight to `main`, and it touches `data/` only.
