@@ -214,6 +214,17 @@ test("seed: 23 links, 19 primary, 19 distinct primary events; data/markets.json 
     assert.equal(lf(stringifyLinks(MarketLinks.parse(JSON.parse(text)))), lf(text), `the writer reproduces ${path} exactly`);
   }
   assert.deepEqual(validateLinks(data, eventIds), []);
+  const links = MarketLinks.parse(data);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const l of links) {
+    if (!l.resolved) continue;
+    const { on } = l.resolved, day = new Date(`${on}T00:00:00Z`);
+    assert.ok(!Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === on, `${l.eventId}: ${on} is not a calendar date`);
+    assert.ok(on >= l.addedOn && on <= today, `${l.eventId}: settled on ${on}, outside ${l.addedOn} (link added) to ${today} (today, UTC)`);
+  }
+  // A recorded result is part of the record: it stays as written.
+  const bubble = links.find((l) => l.venue === "polymarket" && l.market.slug === "ai-bubble-burst-by-june-30-2027");
+  assert.deepEqual(bubble?.resolved, { on: "2026-12-16", outcome: "yes" });
   for (const l of seed) assert.ok(l.differs.length > 20 && l.label.length > 5);
 });
 
