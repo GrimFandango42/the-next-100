@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Every offline check for this repo, run side by side. Prints one line per check and the end of the log of any that failed.
+# Every offline check for this repo, run side by side. Prints one line per check, then every failed test by name.
 # Usage: bash .claude/skills/verify/verify.sh      Exit code: 0 = all passed, 1 = something failed.
 set -uo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
@@ -25,6 +25,11 @@ for i in "${!pids[@]}"; do
   if wait "${pids[$i]}"; then echo "PASS  ${names[$i]}"
   else echo "FAIL  ${names[$i]}"; failed=1; bad+=("${names[$i]}"); fi
 done
-for name in "${bad[@]:-}"; do [[ -n "$name" ]] && { echo; echo "--- $name"; grep -A 12 -E '^not ok|error|Error|FAIL' "$LOGS/$name.log" | head -40 || tail -20 "$LOGS/$name.log"; }; done
-rm -rf "$LOGS"
+for name in "${bad[@]:-}"; do
+  [[ -n "$name" ]] || continue
+  echo; echo "--- $name"
+  grep -E '^ *not ok' "$LOGS/$name.log"     # every failed test by name, so a new one cannot hide behind an old one
+  grep -A 12 -E '^not ok|error|Error|FAIL' "$LOGS/$name.log" | head -40 || tail -20 "$LOGS/$name.log"
+done
+if ((failed)); then echo; echo "Full logs: $LOGS"; else rm -rf "$LOGS"; fi
 exit "$failed"

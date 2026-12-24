@@ -20,7 +20,7 @@ git fetch -q origin main && B=$(mktemp -d) && git worktree add -q --detach "$B/m
 bash "$B/main/.claude/skills/verify/verify.sh"; git worktree remove --force "$B/main"
 ```
 
-Fix what you broke. If it already failed on `main`, say so by name in the pull request; do not hide it, skip it or loosen the test. Never weaken `scripts/validate.ts` to make data pass.
+Fix what you broke. Compare the `not ok` lines, not just the check's name: a check that already fails on `main` can also hide a test you broke. If the same test already failed on `main`, say so by name in the pull request; do not hide it, skip it or loosen the test. Never weaken `scripts/validate.ts` to make data pass.
 
 ## 2. Browser sweeps (when the change touches `src/`, `index.html`, `public/` or anything a page draws)
 
