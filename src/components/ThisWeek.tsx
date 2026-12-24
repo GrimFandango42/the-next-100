@@ -117,7 +117,7 @@ export default function ThisWeek({ events = data.events, changelog = data.change
       <div className="wk-grid">
         {edited.length > 0 && (
           <section className="wk-card" data-card="edited" aria-labelledby="wk-edited">
-            <h2 id="wk-edited">Added or reworded {span}</h2>
+            <h2 id="wk-edited">Also changed {span}</h2>
             <ul className="wk-list">
               {edited.slice(0, 8).map((x) => (
                 <li key={x.event.id}>
