@@ -20,7 +20,7 @@ npm run dev            # local dev server
 npm run build          # validates data + typechecks + builds; must pass before any push
 npm run checkin:brief  # what the weekly check-in should look at
 ```
-QA (expected for UI changes): `npm run qa:book`, then `npm i -D playwright`, `npx vite preview --port 4174 &` and run `node qa/book.mjs` and `node qa/overflow.mjs http://localhost:4174/`. A clean run reports no overlaps, nothing off-screen and no console errors on desktop and iPhone 13. See `qa/README.md`.
+QA (expected for UI changes): `npm run qa:book`, then `bash .claude/skills/verify/sweeps.sh`, which builds, serves and runs all three browser sweeps. A clean run reports no overlaps, nothing off-screen and no console errors on desktop and iPhone 13. See `qa/README.md`.
 
 ## Rules that are not negotiable
 1. **Forecast edits follow `CHECKIN.md`.** Every change to an event appends a `history` entry (`date`, `change`, `reason`, `sources`); every check-in appends a `changelog` entry. **No source, no change** — a URL you actually opened, not a search snippet. Grade a line whose window has closed before touching anything else. Never rewrite or delete history.
@@ -28,7 +28,7 @@ QA (expected for UI changes): `npm run qa:book`, then `npm i -D playwright`, `np
 3. Event ids are kebab-case and permanent. `leadsTo` and `changelog.touched` reference them.
 4. Keep the forecast's voice: plain, specific, no hedging filler. Keep 2-space JSON formatting.
 5. UI: three views and nothing else — **This week**, **Odds** and **The book**, one tap apart in the top bar, each with a hash route (`#week`, `#odds`, `#book`; `#line-<id>` opens Odds with that line's drawer; old `#story-<id>` links open the book). Every line has one drawer, the same from every view. Inside the book, scroll reads, the reader strip shows where you are and its chapters, and Overview (or the − key) shows the whole century. Don't add a fourth view, autoplay, sound, page-turn links, extra menus, or any other navigation mode. Figures are drawn from `data/`; decorative illustration that carries no information is out. Mobile is first-class: no horizontal overflow, nothing overlapping, one idea per screen.
-6. Commit messages: a short imperative headline, a body that says why. Push to `main` only when `npm run build` passes and the QA scripts are clean.
+6. Commit messages: a short imperative headline, a body that says why. Everything except the weekly check-in goes through a pull request; merge only when `npm run build` passes and the QA scripts are clean.
 
 ## What's wanted
 Reviews and improvements in this order: (a) is the forecast right — challenge dates, probabilities, framing, and missing lines, with sources; (b) is the presentation clear and genuinely visual on a phone; (c) code quality. Open GitHub issues for anything you don't fix. The backlog lives in GitHub issues.

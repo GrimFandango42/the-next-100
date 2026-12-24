@@ -23,6 +23,8 @@ The market chart and the "Forecast against the markets" figure are tested offlin
 node --import tsx --test qa/odds.test.tsx qa/markets.test.ts
 ```
 
+To build, serve and run all three browser sweeps in one go: `bash .claude/skills/verify/sweeps.sh`.
+
 With no `data/market-history/` the drawers draw the forecast alone and the Explore rows say "no price yet". To see real lines in a preview before the first pull, write rows from the fixtures into `data/market-history/` locally, build, and delete the folder afterwards; never commit it.
 
 `qa/views.mjs` walks the three views in a fresh browser: the first visit opens the book, a reload (now with a stored edition) opens This week; it opens a drawer from each view, sorts and filters Odds (the sheet on a phone), checks that a drawer in Odds names the line in the URL (`#line-<id>`) and closing it returns to `#odds`, goes back and forward between views, and loads `#line-next-pandemic` and an old `#story-` link fresh. Per view it checks sideways overflow, the top bar fitting on one line, overlapping parts inside each card or row, and console errors. Screenshots: `qa/out/views-{d,m}-*.png`. `qa/views.test.tsx` covers the routes and the selectors behind This week and Odds with invented lines and prices.
