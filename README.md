@@ -11,7 +11,7 @@
 
 **Read it: [thenext100.duckdns.org](https://thenext100.duckdns.org)**
 
-![The site's cover on a desktop: "The future isn't a straight line", a tree of possible futures that splits at a fork in 2039 into "many hands" and "one center", and a reader strip with five chapters along the bottom.](docs/images/timeline.png)
+![The site's cover on a desktop: "The future isn't a straight line", a chart with one dot per prediction, placed by year and by odds, with the 2039 fork marked, and a reader strip with five chapters along the bottom.](docs/images/timeline.png)
 
 ## Why it exists
 
@@ -94,7 +94,7 @@ Lines also carry a `detail`, a `resolution` (the test, versioned), a `hero` figu
 | **Use it on a phone** | Mobile is first-class: one idea per screen, no sideways scrolling. |
 
 <p align="center">
-  <img src="docs/images/timeline-mobile.png" alt="The same cover on a phone: the headline, an 'Open the first chapter' button and the tree of futures stacked in one column." width="280">
+  <img src="docs/images/timeline-mobile.png" alt="The same cover on a phone: the headline, an 'Open the first chapter' button and the chart of every prediction stacked in one column." width="280">
 </p>
 
 ## Challenge the forecast

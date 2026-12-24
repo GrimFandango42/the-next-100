@@ -43,9 +43,9 @@ function kindFor(ev: ForecastEvent): { kind: Kind; metric?: Metric } {
 }
 
 export function figureCaption(ev: ForecastEvent) {
- const {kind, metric}=kindFor(ev);
+ const {kind}=kindFor(ev);
  if(kind==='ladder')return 'Milestones and targets; a completed step does not guarantee the next.';
- if(kind==='field' && !metric)return 'Dots show the odds the forecast puts on this, not a measurement.';
+ if(kind==='field')return ''; // the figure's own label says what the lit dots count
  if(kind==='clock')return 'Illustrative Clock scenario, not a forecast published by the Bulletin.';
  if(kind==='orbits')return 'Illustrative off-Earth population scenario; positions and dots are not to scale.';
  return ev.hero?.label ?? 'Scenario values, with observations labeled separately.';
@@ -57,14 +57,14 @@ export default function Figure({ ev, branch, year, active }: { ev: ForecastEvent
   const { kind, metric } = kindFor(ev);
   const color = DOMAIN_META[ev.domain].color;
   return (
-    <div className={"figure" + (active ? " live" : "")} style={{ ["--d" as any]: color }} role="group" aria-label={kind === "field" && !metric ? `Subjective probability: ${Math.round((ev.probability ?? .5)*100)}%` : `${ev.title}: forecast figure`}>
+    <div className={"figure" + (active ? " live" : "") + (kind === "ladder" ? " auto" : "")} style={{ ["--d" as any]: color }} role="group" aria-label={kind === "field" && !metric ? `Subjective probability: ${Math.round((ev.probability ?? .5)*100)}%` : `${ev.title}: forecast figure`}>
       {kind === "bars" && <Bars ev={ev} />}
       {kind === "stripes" && metric && <Stripes m={metric} branch={branch} year={year} ev={ev} />}
       {kind === "field" && <Field ev={ev} metric={metric} branch={branch} year={year} />}
       {kind === "curve" && metric && <Curve m={metric} branch={branch} year={year} ev={ev} />}
       {kind === "clock" && <Dial branch={branch} year={year} ev={ev} />}
       {kind === "orbits" && <Orbits m={metric} branch={branch} year={year} ev={ev} />}
-      {kind === "ladder" && <Ladder ev={ev} active={active} />}
+      {kind === "ladder" && <Ladder ev={ev} />}
     </div>
   );
 }
@@ -99,7 +99,7 @@ function Field({ ev, metric, branch, year }: { ev: ForecastEvent; metric?: Metri
   const n = Math.round(share * 100);
   const [lit, setLit] = useState(0);
   useEffect(() => { const t = setTimeout(() => setLit(n), 60); return () => clearTimeout(t); }, [n]);
-  const cell = 30, pad = (W - 10 * cell) / 2, top = 40;
+  const cell = 30, pad = (W - 10 * cell) / 2, top = 10;
   const label = metric ? `${n} of 100 units of cognitive work, done by AI` : `${n} of 100 futures, this happens`;
   const gone = false;
   return (
@@ -110,7 +110,7 @@ function Field({ ev, metric, branch, year }: { ev: ForecastEvent; metric?: Metri
         if (gone) return on ? <g key={i} stroke="var(--d)" strokeWidth={2} strokeLinecap="round" style={{ transition: `opacity .5s ${i * 6}ms` }}><line x1={cx - 5} y1={cy - 5} x2={cx + 5} y2={cy + 5} /><line x1={cx + 5} y1={cy - 5} x2={cx - 5} y2={cy + 5} /></g> : <circle key={i} cx={cx} cy={cy} r={8} fill="rgba(255,255,255,.55)" />;
         return <circle key={i} cx={cx} cy={cy} r={on ? 9 : 5} fill={on ? "var(--d)" : "rgba(255,255,255,.14)"} style={{ transition: `r .5s ${i * 6}ms, fill .5s ${i * 6}ms` }} />;
       })}
-      <text x={W / 2} y={H - 18} textAnchor="middle" className="fig-mono fig-dim">{label}</text>
+      <text x={W / 2} y={H - 14} textAnchor="middle" className="fig-mono fig-dim">{label}</text>
     </svg>
   );
 }
@@ -146,7 +146,8 @@ function Curve({ m, branch, year, ev }: { m: Metric; branch: Branch; year: numbe
       <text x={X(yr) + (yr > 2130 ? -14 : 14)} y={Y(v) - 14} textAnchor={yr > 2130 ? "end" : "start"} className="fig-big">{f.value}<tspan className="fig-unit">{f.unit}</tspan></text>
       <text x={px} y={H - 18} className="fig-mono fig-dim">2026</text>
       <text x={px + pw} y={H - 18} textAnchor="end" className="fig-mono fig-dim">2200</text>
-      <text x={px + pw / 2} y={H - 18} textAnchor="middle" className="fig-mono fig-dim">{m.label}{same ? "" : ` · dashed: if ${other} wins`}{m.observed.length ? " · ○ observed" : ""}</text>
+      <text x={px} y={16} className="fig-mono fig-dim">{m.label}</text>
+      <text x={px + pw / 2} y={H - 18} textAnchor="middle" className="fig-mono fig-dim">{[same ? "" : `dashed: ${other === "pluralism" ? "many hands" : "one center"}`, m.observed.length ? "○ observed" : ""].filter(Boolean).join(" · ")}</text>
       <line x1={X(ev.year)} x2={X(ev.year)} y1={py + ph} y2={py + ph + 10} stroke="var(--d)" strokeWidth={3} />
     </svg>
   );
@@ -207,28 +208,18 @@ function Orbits({ m, branch, year, ev }: { m?: Metric; branch: Branch; year: num
   );
 }
 
-/* ── what has to happen, in order ── */
-function Ladder({ ev, active }: { ev: ForecastEvent; active: boolean }) {
-  const steps = ev.hero!.ladder!;
-  const n = steps.length, x0 = 70, gap = (H - 60) / n;
+/* ── what has to happen, in order: a list, so long notes wrap instead of running off a phone ── */
+function Ladder({ ev }: { ev: ForecastEvent }) {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="fig ladder">
-      <line x1={x0} x2={x0} y1={gap / 2 + 20} y2={gap * (n - 0.5) + 20} stroke="rgba(255,255,255,.18)" strokeWidth={2} />
-      {steps.map((st, i) => {
-        const y = gap * (i + 0.5) + 20, done = st.state === "done", now = st.state === "now";
-        return (
-          <g key={i} style={{ opacity: active ? 1 : 0.6, transition: `opacity .4s ${i * 90}ms` }}>
-            {i > 0 && <line x1={x0} x2={x0} y1={y - gap + 10} y2={y - 10} stroke={done || now ? "var(--d)" : "rgba(255,255,255,.18)"} strokeWidth={2} />}
-            <circle cx={x0} cy={y} r={done ? 9 : now ? 11 : 7} fill={done ? "var(--d)" : "transparent"} stroke={done || now ? "var(--d)" : "rgba(255,255,255,.35)"} strokeWidth={now ? 3 : 2} />
-            {done && <path d={`M${x0 - 4} ${y}l3 3 6-6`} stroke="#04060f" strokeWidth={2} fill="none" strokeLinecap="round" />}
-            {now && <circle cx={x0} cy={y} r={4} fill="var(--d)" />}
-            <text x={x0 + 26} y={y - (st.note ? 2 : -5)} className={done || now ? "fig-step" : "fig-step fig-dim"}>{st.label}</text>
-            {st.note && <text x={x0 + 26} y={y + 16} className="fig-mono fig-dim">{st.note}</text>}
-            <text x={x0 - 24} y={y + 4} textAnchor="end" className="fig-mono fig-dim">{done ? "done" : now ? "now" : ""}</text>
-          </g>
-        );
-      })}
-    </svg>
+    <ol className="fig ladder">
+      {ev.hero!.ladder!.map((st, i) => (
+        <li key={i} className={"rung " + (st.state === "done" ? "done" : st.state === "now" ? "now" : "next")}>
+          <span className="rung-state">{st.state === "done" ? "done" : st.state === "now" ? "now" : ""}</span>
+          <i aria-hidden="true">{st.state === "done" ? "✓" : ""}</i>
+          <span className="rung-text"><b>{st.label}</b>{st.note && <small>{st.note}</small>}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 

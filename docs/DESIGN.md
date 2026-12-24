@@ -8,13 +8,19 @@ An almanac read in the dark: a deep green page, warm cream type, one gold accent
 
 ## Rules
 
-1. **The claim comes first.** Then one sentence, the odds, the figure, and a way to go deeper. Everything else waits in the drawer.
+1. **The claim comes first.** Then one sentence, the odds, the figure, and a way to go deeper, in that order on a phone too: the odds are on the first screen of every page. Everything else waits in the drawer.
 2. **Every figure is drawn from `data/`.** If it carries no information, it comes out.
 3. **One caption per figure,** saying what the figure shows. No disclaimers on the page; the method section says it once.
 4. **One way to move.** Three views in the top bar, scrolling inside the book, one drawer per line that is the same everywhere. A new feature fits into one of those.
-5. **The phone is the first screen, not the small one.** Nothing scrolls sideways, nothing overlaps, and a finger can hit every control.
+5. **The phone is the first screen, not the small one.** Nothing scrolls sideways, nothing overlaps, and a finger can hit every control. Text is never set below 11px and sentences are 14px or more; labels inside a drawing count at the size they appear on a phone, where about 10px is the floor.
 6. **Motion shows a change.** It starts because the reader did something, and it respects reduced-motion settings.
 7. **Colour never carries meaning alone.** Pair it with a word, a number or a shape.
+
+## Shared figures
+
+- **The century map** (`CenturyMap.tsx`) puts every line on one chart, year across and odds up. It is the cover's picture and sits above the Odds list, where filters fade the lines they leave out. The dots are too small to tap, so the whole chart picks the nearest one and the bar below opens it.
+- **The odds bar** (`OddsBar.tsx`) is a line's odds as a length out of 100. A white mark shows where they stood when the forecast was written, if they have moved.
+- **The check-in strip** (in `ThisWeek.tsx`) has one column per check-in and one arrow per line that moved, so a quiet week still shows its place in the record.
 
 ## Tokens
 

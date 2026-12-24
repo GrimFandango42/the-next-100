@@ -5,7 +5,9 @@ import { DOMAIN_META, type Branch, type ForecastEvent } from "../schema";
 import { useStore } from "../store";
 import { exhibitFor } from "./Exhibit";
 import ChapterWeave from "./ChapterWeave";
-import { FutureMap, Network } from "./StoryArt";
+import { Network } from "./StoryArt";
+import CenturyMap from "./CenturyMap";
+import OddsBar from "./OddsBar";
 import Figure, { figureCaption, signatureFor } from "./Figure";
 
 /**
@@ -32,7 +34,7 @@ export function BranchChoice({ compact = false }: { compact?: boolean }) {
 
 function Odds({ event }: { event: ForecastEvent }) {
   if (event.resolution?.mode === "scenario") return <div className="scenario-caption">Illustrative scenario <small>Unscored · {when(event)}</small></div>;
-  return <div className="forecast-confidence"><span>{event.probability != null ? `${Math.round(event.probability * 100)}%` : "—"}</span><div>likely<small>{when(event)} · {event.confidence} confidence{event.cornerstone ? " · cornerstone" : ""}</small></div></div>;
+  return <div className="forecast-confidence"><span>{event.probability != null ? `${Math.round(event.probability * 100)}%` : "—"}</span><div>likely<small>{when(event)} · {event.confidence} confidence{event.cornerstone ? " · cornerstone" : ""}</small></div><OddsBar event={event} note /></div>;
 }
 
 function PredictionScene({ event, index, current }: { event: ForecastEvent; index: number; current: boolean }) {
@@ -50,7 +52,7 @@ function PredictionScene({ event, index, current }: { event: ForecastEvent; inde
       <Drivers event={event} />
       <div className="page-actions"><button className="guide-text-button" onClick={() => select(event.id)}>Why this forecast? <span>↗</span></button><Cited event={event} /></div>
     </div>
-    <div className="scene-art"><Figure ev={event} branch={branch} year={event.year} active={current} />{!exhibitFor(event) && !signatureFor(event) && <div className="art-caption"><span>{figureCaption(event)}</span></div>}</div>
+    <div className="scene-art"><Figure ev={event} branch={branch} year={event.year} active={current} />{!exhibitFor(event) && !signatureFor(event) && figureCaption(event) && <div className="art-caption"><span>{figureCaption(event)}</span></div>}</div>
   </section>;
 }
 
@@ -144,7 +146,7 @@ function ReaderBar({ active, threadRequest, visible }: { active: string; threadR
       <a className="reader-cover" href="#opening" aria-label="Back to the cover">N<span>100</span></a>
       <nav className="chapter-rail" aria-label="Chapters">{data.eras.map((er, i) => <a key={er.id} href={`#chapter-${er.id}`} aria-label={`Chapter ${i + 1}: ${er.name}`} aria-current={er.id === era.id ? "location" : undefined}><span>{pad(i + 1)}</span><span className="rail-name">{er.name}</span><span className="rail-years">{er.from}</span></a>)}</nav>
       <span className="reader-position"><b>{active === "opening" ? 2026 : year}</b><span>{event ? `${pad(index + 1)} / ${reading.length}` : `CHAPTER ${pad(data.eras.indexOf(era) + 1)}`}</span></span>
-      <button className={"path-pill " + branch} onClick={() => setBranch(branch === "pluralism" ? "concentration" : "pluralism")} title="The path you're following. Tap to flip." aria-label={`Following the ${branch} path; tap to follow the other`}><i />{branch === "pluralism" ? "Many hands" : "One center"}</button>
+      <button className={"path-pill " + branch} onClick={() => setBranch(branch === "pluralism" ? "concentration" : "pluralism")} title="The path you're following. Tap to flip." aria-label={`Following the ${branch} path; tap to follow the other`}><svg viewBox="0 0 18 18" aria-hidden="true">{branch === "pluralism" ? <><circle cx="9" cy="4" r="3" /><circle cx="4" cy="13" r="3" /><circle cx="14" cy="13" r="3" /></> : <circle cx="9" cy="9" r="6" />}</svg><span className="path-name">{branch === "pluralism" ? "Many hands" : "One center"}</span></button>
       <button ref={opener} className="overview-btn" aria-expanded={open} aria-controls="overview" onClick={() => setOpen(!open)} title="The whole century on one screen (−)">{open ? "Close ×" : "Overview"} {!open && <span>☷</span>}</button>
       <div className="reader-progress" aria-hidden="true"><i style={{ width: `${progress * 100}%` }} /></div>
     </div>
@@ -184,8 +186,8 @@ export default function StoryJourney({ visible = true }: { visible?: boolean }) 
   // Links into the book (#story-…, #chapter-…, #m-…) are routed by the store and scrolled to by App.
   return <div className="field-guide full-book" ref={root}>
     <section id="opening" className="guide-scene opening-scene" data-story-stop data-year="2026" aria-labelledby="guide-title">
-      <div className="scene-copy"><div className="guide-kicker"><span>THE NEXT 100 · A LIVING FORECAST</span><span>2026 — 2200</span></div><h1 id="guide-title">The future isn’t<br />a straight <em>line.</em></h1><p className="guide-lead">{ordered.length} predictions, year by year, each with its odds and what would prove it wrong. Checked against the news every week.</p><a className="guide-cta" href={`#chapter-${data.eras[0].id}`}>Open the first chapter <span>↓</span></a><div className="reading-options">{resume && ordered.some(e=>pageId(e)===resume) && <a href={`#${resume}`}>Continue where you left off →</a>}</div><div className="guide-footnote">Last check-in {data.meta.lastCheckin} · Scroll to read · Overview to see the whole century</div></div>
-      <div className="scene-art"><FutureMap /></div>
+      <div className="scene-copy"><div className="guide-kicker"><span>THE NEXT 100 · A LIVING FORECAST</span><span>2026 — 2200</span></div><h1 id="guide-title">The future isn’t<br />a straight <em>line.</em></h1><p className="guide-lead">{ordered.length} predictions, year by year, each with its odds and what would prove it wrong. Checked against the news every week.</p><a className="guide-cta" href={`#chapter-${data.eras[0].id}`}>Open the first chapter <span>↓</span></a><div className="reading-options">{resume && ordered.some(e=>pageId(e)===resume) && <a href={`#${resume}`}>Continue where you left off →</a>}</div><div className="guide-footnote">Last check-in {data.meta.lastCheckin} · <a href="#week">what changed this week</a></div></div>
+      <div className="scene-art"><CenturyMap legend /></div>
     </section>
     <div className="book-body"><ReaderBar active={active} threadRequest={threadRequest} visible={visible} />{data.eras.map((era, i) => <div className="book-chapter" key={era.id}><ChapterPage era={era} index={i} current={active === `chapter-${era.id}`} onThread={force=>setThreadRequest({force,nonce:Date.now()})} />{ordered.filter((e) => chapterFor(e.year).id === era.id).map((event) => event.id === "hinge-resolves" ? <ForkScene key={event.id} event={event} index={ordered.indexOf(event)} current={active === pageId(event)} /> : <PredictionScene key={event.id} event={event} index={ordered.indexOf(event)} current={active === pageId(event)} />)}<div className="chapter-recap"><span className="guide-kicker">CHAPTER {pad(i+1)} / TAKEAWAY</span><p>{era.uncertainty}</p><small>THE QUESTION WE CARRY INTO THE NEXT CHAPTER</small>{i<data.eras.length-1 && <a href={`#chapter-${data.eras[i+1].id}`}>Next chapter →</a>}</div></div>)}</div>
     <Endnote />

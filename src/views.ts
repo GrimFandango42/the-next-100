@@ -72,6 +72,24 @@ export function movesSince(events: readonly ForecastEvent[], since: string): Mov
   return out.sort((a, b) => Math.abs(b.to - b.from) - Math.abs(a.to - a.from) || a.event.title.localeCompare(b.event.title));
 }
 
+export interface CheckinMoves { date: string; moves: { event: ForecastEvent; from: number; to: number; reason: string }[] }
+
+/** Every check-in, oldest first, with the odds that moved on that day. A check-in with an empty list held every line. */
+export function movesByCheckin(events: readonly ForecastEvent[], checkins: readonly string[]): CheckinMoves[] {
+  return checkins.map((date) => ({
+    date,
+    moves: events
+      .flatMap((event) => event.history.filter((h) => h.date === date && h.from != null && h.to != null && points(h.from) !== points(h.to)).map((h) => ({ event, from: h.from as number, to: h.to as number, reason: firstSentence(h.reason) })))
+      .sort((a, b) => Number(b.to > b.from) - Number(a.to > a.from) || Math.abs(b.to - b.from) - Math.abs(a.to - a.from) || a.event.title.localeCompare(b.event.title)),
+  }));
+}
+
+/** Check-in notes name lines by id. This splits a note into plain text and the lines it names, so the page can show titles. */
+export function splitLineIds(text: string, events: readonly ForecastEvent[]): (string | ForecastEvent)[] {
+  const byId = new Map(events.map((e) => [e.id, e]));
+  return text.split(/(?<![\w-])([a-z0-9]+(?:-[a-z0-9]+)+)(?![\w-])/).map((part, i) => (i % 2 ? byId.get(part) ?? part : part)).filter((p) => p !== "");
+}
+
 const GRADE_WORDS = /\b(status|grade[ds]?|graded|resolved|happened|early|late|partial|missed|retired)\b/i;
 
 /**

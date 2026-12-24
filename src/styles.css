@@ -34,7 +34,7 @@ button.primary{background:var(--accent);color:var(--accent-ink);border-color:var
 button.ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
 button.link{display:block;background:none;border:0;border-radius:6px;padding:4px 6px;text-align:left;color:var(--fg);width:100%}
 button.link:hover{background:var(--panel-2)}
-.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .pill.high{border-color:var(--good);color:var(--good)}.pill.moderate{border-color:var(--warn);color:var(--warn)}
 .pill.status.happened,.pill.status.early,.pill.status.late,.pill.status.partial{border-color:var(--good);color:var(--good)}
 .pill.status.missed,.pill.status.retired{border-color:var(--bad);color:var(--bad)}
@@ -62,7 +62,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dial-eras span.on{background:color-mix(in srgb,var(--accent) 35%,var(--panel-2))}
 input[type=range]{position:relative;background:transparent}
 input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
-.dial-ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.dial-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .dial-btns{display:flex;gap:8px}
 .hinge{font-size:13px;color:var(--muted)}
 .hinge-label{font-weight:600;color:var(--fg)}.hinge-label small{font-weight:400;color:var(--muted);margin-left:6px}
@@ -96,7 +96,7 @@ svg.tl g.ev:focus-visible circle:not([fill=transparent]){stroke:var(--fg);stroke
 @keyframes fadein{from{opacity:0}}
 svg.tl:active{cursor:grabbing}
 .era-label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
-.lane-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.lane-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
 .tick{font-family:var(--mono);font-size:11px}
 .tick.strong{font-weight:600}
 .ev-label{font-size:12px;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
@@ -116,7 +116,7 @@ svg.mini{display:block;cursor:pointer}
 .drawer-actions{display:flex;gap:6px}
 .drawer .x{width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;line-height:1}
 .drawer h3{font-size:26px}
-.corner{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;vertical-align:middle}
+.corner{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;vertical-align:middle}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .drawer .lede{font-size:15.5px;color:var(--fg)}
 .block{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
@@ -156,7 +156,7 @@ svg.mini{display:block;cursor:pointer}
 @media (max-width:420px){.gb{grid-template-columns:1fr}}
 .gb div{border-top:2px solid var(--good);padding-top:8px;font-size:13.5px}
 .gb div.bad{border-top-color:var(--bad)}
-.gb b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.gb b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .gb ul{color:var(--muted)}
 
 /* scorecard */
@@ -212,7 +212,7 @@ svg.mini{display:block;cursor:pointer}
 .hud span{display:grid;line-height:1.1;min-width:0}
 .hud b{font-size:15px;font-weight:500;white-space:nowrap}
 .hud b small{font-size:11px;color:var(--muted);margin-left:1px}
-.hud i{font-style:normal;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.hud i{font-style:normal;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 .hud-clock b{color:var(--bad)}
 button.icon{width:44px;height:44px;padding:0;flex:none;font-size:16px;display:grid;place-items:center}
 .dial.compact .mid{justify-content:space-between}
@@ -259,7 +259,7 @@ button.icon{width:44px;height:44px;padding:0;flex:none;font-size:16px;display:gr
   .nav-links a{padding-block:8px}
   h1{font-size:38px}
   .lede{font-size:16px}
-  .hero-body .eyebrow{font-size:10px}
+  .hero-body .eyebrow{font-size:11px}
   section{padding-block:32px}
   .sec-head{margin-bottom:12px}
   .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;width:100vw}
@@ -333,7 +333,7 @@ main,section{overflow-x:clip}
 .forecast-details{margin:22px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;padding:13px 0}
 .forecast-details summary{font:12px var(--mono);color:var(--muted);cursor:pointer;min-height:24px}
 .forecast-details .counts{font-size:13px;line-height:1.7;margin-top:14px}
-.figure-bars{width:100%;padding:20px}.figure-bar{margin:18px 0}.figure-bar>div:first-child{display:flex;justify-content:space-between;gap:12px;font:14px var(--body)}.figure-bar strong{font:24px var(--display);white-space:nowrap}.bar-track{height:7px;background:#ffffff12;margin:9px 0}.bar-track i{display:block;height:100%;background:var(--d)}.figure-bar.reference .bar-track i{background:#dbc08b}.figure-bar small{font:10px/1.6 var(--mono);color:var(--muted)}
+.figure-bars{width:100%;padding:20px}.figure-bar{margin:18px 0}.figure-bar>div:first-child{display:flex;justify-content:space-between;gap:12px;font:14px var(--body)}.figure-bar strong{font:24px var(--display);white-space:nowrap}.bar-track{height:7px;background:#ffffff12;margin:9px 0}.bar-track i{display:block;height:100%;background:var(--d)}.figure-bar.reference .bar-track i{background:#dbc08b}.figure-bar small{font:11px/1.6 var(--mono);color:var(--muted)}
 dialog.overview{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;color:var(--fg)}
 dialog.overview:not([open]){display:none}dialog.overview[open]{display:block;inset:0;overflow:auto}dialog.overview::backdrop{background:#07130ded}.overview-head>button{float:right;margin-bottom:18px}.overview-head>.guide-kicker{clear:both}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

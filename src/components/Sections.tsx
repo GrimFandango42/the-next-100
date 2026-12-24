@@ -4,6 +4,7 @@ import { MARKET_HISTORY, MARKET_LINKS, gapRows, venueName, type HistoryRow, type
 import { DOMAIN_META, type ForecastEvent } from "../schema";
 import { useStore } from "../store";
 import { Cite } from "./EventDrawer";
+import NoteText from "./NoteText";
 
 export function Eras() {
   const { year, setYear } = useStore();
@@ -111,7 +112,7 @@ export function TrackRecord() {
           <div key={s} className={"rt " + s}><div className="v mono">{counts[s] ?? 0}</div><div className="lbl">{STATUS_LABEL[s]}</div></div>
         ))}
       </div>}
-      <p className="note">Scoring requires an explicit outcome, rationale and sources. The probability comes from the earliest pre-resolution vintage with the exact definition, time window and branch. Original and revised questions are scored separately; founding odds remain preserved. Early or late status alone never establishes a hit. Partial and retired lines and the unscored scenarios are listed, not scored. {resolved.length === 0 ? "Nothing has resolved yet; the first lines come due in 2027." : `${resolved.length} resolved so far.`}</p>
+      <p className="note">Scoring requires an explicit outcome, rationale and sources. The probability comes from the earliest pre-resolution vintage with the exact definition, time window and branch. Original and revised questions are scored separately; founding odds remain preserved. Early or late status alone never establishes a hit. Partial and retired lines and the unscored scenarios are listed, not scored. {resolved.length === 0 ? "Nothing has resolved yet." : `${resolved.length} resolved so far.`}</p>
       {due.length > 0 && <p className="note">Past due and unresolved: {due.map((e) => e.title).join("; ")}. The next check-in has to grade these.</p>}
       {resolved.length > 0 && (
         <ul className="resolved">
@@ -121,7 +122,7 @@ export function TrackRecord() {
       {resolved.length === 0 && (() => {
         const first = Math.min(...data.events.filter(e=>e.resolution?.assessAfter).map(e=>Number(e.resolution!.assessAfter!.slice(0,4))));
         const due = data.events.filter(e=>Number(e.resolution?.assessAfter?.slice(0,4)) === first);
-        return <div className="first-due"><div className="eyebrow">First scheduled adjudications · {first}</div><p>Nothing has resolved yet. {due.length} line{due.length === 1 ? "" : "s"} have the earliest scheduled adjudication:</p><ul>{due.map((e) => <li key={e.id}><button className="link" onClick={() => select(e.id)}>{e.title} <span className="muted mono">{Math.round((e.probability ?? 0) * 100)}%</span></button></li>)}</ul></div>;
+        return <div className="first-due"><div className="eyebrow">First grades due · end of {first}</div><p>{due.length === 1 ? "The first line to be graded, once the reports it depends on are out:" : `The first ${due.length} lines to be graded, once the reports they depend on are out:`}</p><ul>{due.map((e) => <li key={e.id}><button className="link" onClick={() => select(e.id)}>{e.title} <span className="muted mono">{Math.round((e.probability ?? 0) * 100)}%</span></button></li>)}</ul></div>;
       })()}
     </div>
   );
@@ -135,7 +136,7 @@ export function Changelog() {
       {log.map((c, i) => (
         <li key={i} className={"log-" + c.kind}>
           <div className="log-date mono">{c.date} <span className="pill">{c.kind}</span></div>
-          <div><b>{c.headline}</b><p className="muted">{c.body}</p>
+          <div><b>{c.headline}</b><p className="muted"><NoteText text={c.body} /></p>
             {c.touched.length > 0 && <div className="touched">{c.touched.map((id) => { const e = data.events.find((x) => x.id === id); return e ? <button key={id} className="link" onClick={() => { select(e.id); document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" }); }}>{e.year} · {e.title}</button> : null; })}</div>}
             {c.sources.length > 0 && <div className="src">{c.sources.map((s, j) => <a key={j} href={s} target="_blank" rel="noreferrer">source {j + 1}</a>)}</div>}
           </div>

@@ -13,7 +13,7 @@ Principles that outrank anything below: three views (This week, Odds, the book) 
 
 **Visuals**
 - **One figure vocabulary.** Seven figure kinds plus six exhibit types plus two signature exhibits is three visual grammars. Fold them into one: every page gets a *figure* (data) and, where it helps, a *stage strip* (the explainer tabs), with the same kicker, caption and source line. *Done when:* `Figure.tsx` is the only entry point and the caption format is identical on every page.
-- **The phone first screen.** Title, one sentence, the figure, the odds — in that order, inside the first 100svh, on every page. The ladders and bars already fit; the curves and exhibits sometimes don't. *Done when:* the sweep reports the figure's top edge above the fold on iPhone SE for all 55 pages.
+- **The phone first screen.** Title, one sentence, the odds, the figure — in that order, inside the first 100svh, on every page. The odds are there on every page at 390 × 844; the longest titles still push the figure down on small phones. *Done when:* the sweep reports the figure's top edge above the fold on iPhone SE for all 55 pages.
 
 **Interaction**
 - **The branch flip should feel like a flip.** Changing the path on the fork page re-renders twenty figures and a table; nothing tells you what changed. Animate the numbers that move (CountUp on the differs table, curve morphs on the metric figures) and show a one-line "on this path: …" under the odds of each branch-aware line. *Done when:* flipping on any page produces visible motion on that page.
