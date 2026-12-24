@@ -13,11 +13,10 @@ bash .claude/skills/verify/verify.sh
 
 It installs packages if they are missing or out of date, then runs the build (data rules, types, bundle), the book, evidence, market and view tests, the scorer and the deploy-script test side by side. One `PASS` or `FAIL` line each; it exits 1 if any failed.
 
-If a check fails, find out whether you caused it by running the same checks on a clean `main`:
+If a check fails, find out whether you caused it by running the same checks on a clean `main`. The copy installs its own packages; do not link yours in, because the install would empty them:
 
 ```bash
 git fetch -q origin main && B=$(mktemp -d) && git worktree add -q --detach "$B/main" origin/main
-ln -s "$PWD/node_modules" "$B/main/node_modules"
 bash "$B/main/.claude/skills/verify/verify.sh"; git worktree remove --force "$B/main"
 ```
 
@@ -29,7 +28,7 @@ Serve the build, then run all three sweeps side by side:
 
 ```bash
 npm run build
-npx vite preview --port 4174 --strictPort > /tmp/next100-preview.log 2>&1 & PREVIEW=$!
+node node_modules/vite/bin/vite.js preview --port 4174 --strictPort > /tmp/next100-preview.log 2>&1 & PREVIEW=$!
 sleep 1; kill -0 $PREVIEW || echo "STOP: port 4174 is taken, so the sweeps would test an old build"
 timeout 20 bash -c 'until curl -sf http://localhost:4174/ >/dev/null; do sleep 0.3; done'
 export PW_CHROMIUM="${PW_CHROMIUM:-${CHROME_PATH:-}}"     # a cloud session sets CHROME_PATH; empty = Playwright's own browser
@@ -37,12 +36,12 @@ node qa/book.mjs http://localhost:4174/ & B=$!
 node qa/overflow.mjs http://localhost:4174/ & O=$!
 node qa/views.mjs http://localhost:4174/ & V=$!
 wait $B; echo "book $?"; wait $O; echo "overflow $?"; wait $V; echo "views $?"
-kill $PREVIEW
+kill $PREVIEW     # started without npx, so this stops the server itself
 ```
 
-Exit 0 is not enough for `book` and `overflow`; read what they print. In `book`, `errs` must be `[]`, the two `sw` numbers equal and `sheet` true, for both `d` and `m`. In `overflow`, "worst extra width" and "explore" must be 0. Only `views` fails by itself on everything it checks.
+Exit 0 is not enough for `book` and `overflow`; read what they print. In `book`, `errs` must be `[]`, `sheet` true and both `sw` numbers the width of the screen: 1440 for `d`, 390 for `m`. Two equal but larger numbers mean the page scrolls sideways. In `overflow`, "worst extra width" and "explore" must be 0. Only `views` fails by itself on everything it checks.
 
-Then open the screenshots in `qa/out/` for the pages you changed, desktop (`d-`) and phone (`m-`), and look at them. What clean output looks like is in `qa/README.md`. If the web-font host is blocked, run `qa/views.mjs` with `--block-fonts`.
+Then open the screenshots in `qa/out/` for the pages you changed, desktop (`d-`) and phone (`m-`), and look at them. Look for anything cut off at the right edge: the book clips content that is too wide, so no sweep reports it. What clean output looks like is in `qa/README.md`. If the web-font host is blocked, run `qa/views.mjs` with `--block-fonts`.
 
 No browser in this session? Say "browser sweeps not run" in the pull request and leave it a draft. Do not report the change as verified.
 

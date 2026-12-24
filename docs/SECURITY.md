@@ -21,7 +21,7 @@ Static files built from this public repository and served by one small web serve
 ## Rules
 
 - Everything except the weekly check-in goes through a pull request with green CI. The check-in commits `data/` (and `SOURCES.md` once a quarter) straight to `main`.
-- Never merge a stranger's change to `deploy/`, `.github/`, `package.json`, `package-lock.json` or `scripts/` without reading every line.
+- Read every line of a stranger's change before merging it, whatever it touches. Take most care with what runs on the server during a build (`deploy/`, `package.json`, `package-lock.json`, `vite.config.ts`, `scripts/`, and `src/schema.ts`, which the validator imports), what runs in CI (`.github/`, `qa/`) and what agents run or obey (`.claude/`, `CLAUDE.md`).
 - Add a dependency only when it replaces a meaningful amount of our own code, and commit the lockfile with it.
 - Text from `data/` and from market feeds is rendered as text, never as HTML. Every link in `data/` must start with `https://`. The validator does not enforce that yet and links go straight into the page, so check every new one yourself.
 - `OPENAI_API_KEY`, used by the optional art script, is read from the environment and never written down.
