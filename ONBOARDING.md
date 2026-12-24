@@ -20,7 +20,7 @@ npm run dev            # local dev server
 npm run build          # validates data + typechecks + builds; must pass before any push
 npm run checkin:brief  # what the weekly check-in should look at
 ```
-QA (expected for UI changes): `npm run qa:book`, then `npm i -D playwright`, `npx vite preview --port 4174 &` and run `node qa/book.mjs` and `node qa/overflow.mjs http://localhost:4174/`. A clean run reports no overlaps, nothing off-screen and no console errors on desktop and iPhone 13. See `qa/README.md`.
+QA (expected for UI changes): `npm run qa:book`, then `bash .claude/skills/verify/sweeps.sh`, which builds, serves and runs all three browser sweeps. A clean run reports no overlaps, nothing off-screen and no console errors on desktop and iPhone 13. See `qa/README.md`.
 
 ## Rules that are not negotiable
 1. **Forecast edits follow `CHECKIN.md`.** Every change to an event appends a `history` entry (`date`, `change`, `reason`, `sources`); every check-in appends a `changelog` entry. **No source, no change** — a URL you actually opened, not a search snippet. Grade a line whose window has closed before touching anything else. Never rewrite or delete history.
