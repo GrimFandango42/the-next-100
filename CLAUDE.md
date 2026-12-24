@@ -9,7 +9,7 @@ A living, self-grading forecast of 2026–2200. Public site at https://thenext10
 - `scripts/` — validator, check-in brief, check-in logger.
 - `deploy/` — Caddy site block, `deploy.ps1` (run from the Windows desktop) and the pull-and-build timer for the VPS.
 - `CHECKIN.md` — the weekly check-in protocol. `/checkin` skill runs it. `SOURCES.md` is the source registry.
-- `README.md` (public front door), `CONTRIBUTING.md` (rules for humans), `ONBOARDING.md` (brief for agents), `docs/ROADMAP.md` (what's next, by track), `docs/data-model.md`, `docs/architecture.md`, `docs/reviews/` (past outside reviews). `.github/` has issue templates, a PR template and `workflows/ci.yml` (build, evidence, book and deploy checks on pushes and PRs).
+- `README.md` (public front door), `CONTRIBUTING.md` (rules for humans), `ONBOARDING.md` (brief for agents), `docs/ROADMAP.md` (what's next, by track), `docs/data-model.md`, `docs/architecture.md`, `docs/reviews/` (past outside reviews). `.github/` has issue templates, a PR template and `workflows/ci.yml` (build, book, evidence, score and deploy checks on pushes and PRs; `qa:evidence` also runs the market test, which is how CI covers it).
 
 ## Commands
 - `npm run dev` · `npm run build` (validates + typechecks + builds) · `npm run validate` · `npm run checkin:brief` · `npm run checkin:log -- …`

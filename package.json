@@ -14,7 +14,7 @@
     "checkin:log": "tsx scripts/checkin-log.ts",
     "score": "tsx scripts/score.ts",
     "sources:check": "node scripts/sources-check.mjs",
-    "qa:evidence": "node --import tsx --test qa/evidence.test.tsx",
+    "qa:evidence": "node --import tsx --test qa/evidence.test.tsx && npm run qa:markets",
     "markets:pull": "tsx scripts/markets-pull.ts",
     "qa:markets": "node --import tsx --test qa/markets.test.ts"
   },

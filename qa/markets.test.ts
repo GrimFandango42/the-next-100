@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { MarketLinks, validateHistory, validateLinks, type HistoryRow, type MarketLink } from "../scripts/markets-schema";
+import { MarketLinks, linkKey, validateHistory, validateLinks, type HistoryRow, type MarketLink } from "../scripts/markets-schema";
 import { appendHistory, mergeRows, primaryPricesOn, readHistory, stringifyLinks } from "../scripts/markets-store";
 import {
   applyInversion, dayPrices, findPolymarketMarket, fixtureAdapter, kalshiDayPrice, lastPrintPerDay, liveAdapter, parseKalshiCandles, parseKalshiMarket,
@@ -200,21 +200,33 @@ test("mergeRows: duplicates inside one batch collapse to the first; output is so
 
 // ----------------------------------------------------------------------------------------------------------- validation
 
-test("seed: 23 links, 19 primary, 19 distinct primary events; data/markets.json is the same list, apart from results recorded since", () => {
+/** The writer produces this file byte for byte, line endings aside. */
+const assertWriterFormat = (path: string): void => {
+  const text = readFileSync(resolve(repo, path), "utf8");
+  assert.equal(lf(stringifyLinks(MarketLinks.parse(JSON.parse(text)))), lf(text), `the writer reproduces ${path} exactly`);
+};
+
+test("seed fixture: 23 links, 19 primary, 19 distinct primary events", () => {
   assert.equal(seed.length, 23);
   const primaries = seed.filter((l) => l.primary);
   assert.equal(primaries.length, 19);
   assert.equal(new Set(primaries.map((l) => l.eventId)).size, 19);
-  const data = json(resolve(repo, "data/markets.json")) as J[];
-  // markets:pull adds `resolved` to a link when its market settles (CHECKIN.md, "Prediction markets"); nothing else may differ from the seed.
-  const withoutResults = data.map(({ resolved: _result, ...rest }) => rest);
-  assert.deepEqual(withoutResults, json(resolve(fx, "links-seed.json")));
-  for (const path of ["data/markets.json", "qa/fixtures/markets/links-seed.json"]) {
-    const text = readFileSync(resolve(repo, path), "utf8");
-    assert.equal(lf(stringifyLinks(MarketLinks.parse(JSON.parse(text)))), lf(text), `the writer reproduces ${path} exactly`);
-  }
+  for (const l of seed) assert.ok(l.differs.length > 20 && l.label.length > 5);
+  assertWriterFormat("qa/fixtures/markets/links-seed.json");
+});
+
+// The quarterly review may add links and re-judge them (CHECKIN.md, "Prediction markets"), so this compares only what must not change.
+test("data/markets.json: valid, in the writer's format, still lists every seed market the same way round, and keeps recorded results", () => {
+  const data = json(resolve(repo, "data/markets.json"));
+  assertWriterFormat("data/markets.json");
   assert.deepEqual(validateLinks(data, eventIds), []);
   const links = MarketLinks.parse(data);
+  for (const l of seed) {
+    const now = links.find((x) => x.eventId === l.eventId && linkKey(x) === linkKey(l));
+    assert.ok(now, `${l.eventId}: ${linkKey(l)} is no longer listed`);
+    // Stored prices are already inverted and never rewritten, so flipping this would turn the recorded history upside down.
+    assert.equal(now.inverted, l.inverted, `${l.eventId}: ${linkKey(l)} changed \`inverted\``);
+  }
   const today = new Date().toISOString().slice(0, 10);
   for (const l of links) {
     if (!l.resolved) continue;
@@ -225,7 +237,6 @@ test("seed: 23 links, 19 primary, 19 distinct primary events; data/markets.json 
   // A recorded result is part of the record: it stays as written.
   const bubble = links.find((l) => l.venue === "polymarket" && l.market.slug === "ai-bubble-burst-by-june-30-2027");
   assert.deepEqual(bubble?.resolved, { on: "2026-12-16", outcome: "yes" });
-  for (const l of seed) assert.ok(l.differs.length > 20 && l.label.length > 5);
 });
 
 test("validator: rejects an unknown eventId, two primaries for one event, and a duplicate market", () => {
