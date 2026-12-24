@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+/** Every link in data/. The site puts these straight into href, so `javascript:`, `data:` and plain `http:` are refused. */
+export const HttpsUrl = z.string().url().regex(/^https:\/\/\S+$/, "links must start with https:// and contain no spaces");
+
 export const Domain = z.enum(["ai", "bio", "energy", "climate", "space", "society", "risk"]);
 export type Domain = z.infer<typeof Domain>;
 
@@ -25,7 +28,7 @@ export const Revision = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   change: z.string().min(1),
   reason: z.string().min(1),
-  sources: z.array(z.string().url()).default([]),
+  sources: z.array(HttpsUrl).default([]),
   /** Structured probability move, when the change was one. Lets the track record score against the original number. */
   from: z.number().min(0).max(1).optional(),
   to: z.number().min(0).max(1).optional(),
@@ -79,7 +82,7 @@ export const ForecastEvent = z.object({
   evidenceNote: z.string().optional(),
   /** Which of the forecast's forces this line belongs to; the overview can show the book by thread. */
   force: z.enum(["ai", "demography", "hinge", "planet"]).optional(),
-  adjudication: z.object({ definitionVersion: z.string(), outcome: z.union([z.literal(0),z.literal(1)]), rationale: z.string().min(1), sources: z.array(z.string().url()).min(1) }).optional(),
+  adjudication: z.object({ definitionVersion: z.string(), outcome: z.union([z.literal(0),z.literal(1)]), rationale: z.string().min(1), sources: z.array(HttpsUrl).min(1) }).optional(),
 });
 export type ForecastEvent = z.infer<typeof ForecastEvent>;
 
@@ -111,9 +114,9 @@ export const Metric = z.object({
   keyframes: z.array(Keyframe).optional(),
   byBranch: z.record(Branch, z.array(Keyframe)).optional(),
   note: z.string().optional(),
-  observed: z.array(z.object({ date: z.string(), value: z.number(), source: z.string().url().optional() })).default([]),
+  observed: z.array(z.object({ date: z.string(), value: z.number(), source: HttpsUrl.optional() })).default([]),
   /** An outside projection to show next to the forecast's own path, so a bet against it is visible. */
-  reference: z.array(z.object({ label: z.string(), source: z.string().url(), points: z.array(Keyframe) })).default([]),
+  reference: z.array(z.object({ label: z.string(), source: HttpsUrl, points: z.array(Keyframe) })).default([]),
 });
 export type Metric = z.infer<typeof Metric>;
 
@@ -137,7 +140,7 @@ export const Indicator = z.object({
   reading: z.number().min(-1).max(1).default(0),
   lastChecked: z.string().optional(),
   note: z.string().optional(),
-  sources: z.array(z.string().url()).default([]),
+  sources: z.array(HttpsUrl).default([]),
 });
 export type Indicator = z.infer<typeof Indicator>;
 
@@ -147,7 +150,7 @@ export const ChangelogEntry = z.object({
   headline: z.string(),
   body: z.string(),
   touched: z.array(z.string()).default([]),
-  sources: z.array(z.string().url()).default([]),
+  sources: z.array(HttpsUrl).default([]),
 });
 export type ChangelogEntry = z.infer<typeof ChangelogEntry>;
 
@@ -180,7 +183,7 @@ export const Dataset = z.object({
   scenarios: z.array(Scenario),
   indicators: z.array(Indicator),
   changelog: z.array(ChangelogEntry),
-  citations: z.record(z.string(), Citation).default({}),
+  citations: z.record(HttpsUrl, Citation).default({}),
 });
 export type Dataset = z.infer<typeof Dataset>;
 
