@@ -5,7 +5,12 @@ export interface MapSize { w: number; h: number; left: number; right: number; to
 export const MAP_WIDE: MapSize = { w: 640, h: 500, left: 44, right: 16, top: 30, bottom: 60, r: 6.5 };
 /** Above the Odds table on a wide screen, where the table is the point. */
 export const MAP_STRIP: MapSize = { w: 1200, h: 270, left: 48, right: 12, top: 28, bottom: 56, r: 6 };
+/** The same strip on a tablet, so its labels are not shrunk with it. */
+export const MAP_STRIP_MID: MapSize = { w: 760, h: 270, left: 44, right: 12, top: 28, bottom: 56, r: 5.5 };
 export const MAP_NARROW: MapSize = { w: 350, h: 280, left: 36, right: 10, top: 24, bottom: 48, r: 5 };
+
+/** The drawing whose labels stay near their set size in a column this wide. */
+export const mapSizeFor = (width: number, strip: boolean): MapSize => (width < (strip ? 620 : 520) ? MAP_NARROW : !strip ? MAP_WIDE : width < 1000 ? MAP_STRIP_MID : MAP_STRIP);
 export const MAP_YEARS = [2027, 2030, 2040, 2060, 2100, 2200];
 
 /** Years are spaced by how far off they are, so the crowded near years get the room and 2200 still fits. */

@@ -5,11 +5,12 @@
  * Run: node --import tsx --test qa/views.test.tsx
  */
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MarketLinks } from "../scripts/markets-schema";
-import { MAP_NARROW, MAP_STRIP, MAP_WIDE, mapDots, nearestDot, oddsY } from "../src/century";
+import { MAP_NARROW, MAP_STRIP, MAP_STRIP_MID, MAP_WIDE, mapDots, mapSizeFor, nearestDot, oddsY } from "../src/century";
 import ThisWeek from "../src/components/ThisWeek";
 import OddsView from "../src/components/OddsView";
 import { data } from "../src/data";
@@ -17,7 +18,7 @@ import type { HistoryRow, MarketLink } from "../src/markets";
 import { defaultView, hashFor, parseHash } from "../src/route";
 import { ChangelogEntry, ForecastEvent } from "../src/schema";
 import { StoreProvider } from "../src/store";
-import { NO_FILTERS, checkinDates, comingDue, dueYear, filterRows, firstSentence, gapMoves, gradedOn, latestCheckin, movesByCheckin, movesSince, oddsRows, resolvedSince, signedPoints, sinceFor, sortRows, splitLineIds } from "../src/views";
+import { NO_FILTERS, checkinDates, comingDue, dueYear, editedSince, filterRows, firstSentence, gapMoves, gradedOn, latestCheckin, movesByCheckin, movesSince, oddsRows, resolvedSince, signedPoints, sinceFor, sortRows, splitLineIds } from "../src/views";
 
 Object.defineProperty(globalThis, "location", { value: new URL("https://forecast.test/"), configurable: true });
 
@@ -284,7 +285,7 @@ test("Odds: a linked market draws its own line beside the forecast", () => {
 // --------------------------------------------------------------------------------------------- map, strip and notes
 
 test("century map: every real line has one dot inside the plot, none covers another, and the odds are never nudged", () => {
-  for (const s of [MAP_WIDE, MAP_STRIP, MAP_NARROW]) {
+  for (const s of [MAP_WIDE, MAP_STRIP, MAP_STRIP_MID, MAP_NARROW]) {
     const dots = mapDots(data.events, s);
     assert.equal(new Set(dots.map((d) => d.event.id)).size, data.events.length);
     dots.forEach((d, i) => {
@@ -297,6 +298,7 @@ test("century map: every real line has one dot inside the plot, none covers anot
   const dots = mapDots(data.events, MAP_WIDE);
   assert.equal(dots[nearestDot(dots, dots[0].x, dots[0].y, new Set([dots[5].event.id]))].event.id, dots[5].event.id, "a filtered-out dot cannot be picked");
   assert.equal(nearestDot(dots, 0, 0, new Set()), -1);
+  for (const strip of [true, false]) for (let w = 330; w <= 1240; w += 10) assert.ok((12 * w) / mapSizeFor(w, strip).w >= 9.7, `labels are readable at ${w}px`);
 });
 
 test("check-in strip: each check-in lists its own moves, and one that held everything is an empty column", () => {
@@ -314,4 +316,18 @@ test("check-in notes: a line id becomes its line, other hyphenated words stay, a
   const parts = splitLineIds(text, events);
   assert.deepEqual(parts.filter((p) => typeof p !== "string").map((p) => (p as ForecastEvent).id), ["the-line-two", "the-line"]);
   assert.equal(parts.map((p) => (typeof p === "string" ? p : p.id)).join(""), text);
+});
+
+test("a line added or reworded since the last visit is listed even when no odds moved", () => {
+  const note = (date: string, change: string) => ({ date, change, reason: "Because.", sources: [] });
+  const events = [ev("old-line", { history: [note("2026-11-09", "test reworded")] }), ev("new-line", { history: [note("2026-11-23", "added"), note("2026-11-24", "window moved")] }), ev("moved-line", { history: [move("2026-11-23", 0.5, 0.6)] })];
+  assert.deepEqual(editedSince(events, "2026-11-16").map((x) => [x.event.id, x.change, x.count]), [["new-line", "window moved", 2]]);
+  const html = render(<ThisWeek events={events} changelog={[log("2026-11-09"), log("2026-11-16"), log("2026-11-30")]} links={[]} rows={[]} lastSeen="2026-11-16" />);
+  assert.match(html, /data-card="edited"[\s\S]*window moved \(and 1 more\)/);
+});
+
+test("no source file uses a regex lookbehind: Safari before 16.4 would show a blank page", () => {
+  const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f));
+  assert.ok(files.length > 20);
+  for (const f of files) assert.doesNotMatch(readFileSync(`src/${f}`, "utf8"), /\(\?<[!=]/, f);
 });

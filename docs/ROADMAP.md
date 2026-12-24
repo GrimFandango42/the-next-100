@@ -41,7 +41,7 @@ Principles that outrank anything below: three views (This week, Odds, the book) 
 
 **Consumption**
 - **A weekly digest that writes itself.** The check-in already writes a changelog entry; render the latest as a short, shareable page (`/this-week`) and an RSS/Atom feed. *Done when:* the feed validates and the Monday check-in populates it with no extra step.
-- **Return visits.** The "what changed since you were here" digest exists; make it the thing a returning reader sees first (a one-line banner on the cover when their stored edition is older). *Done when:* a returning reader sees the count of changed lines before scrolling.
+- **Return visits.** This week lists what moved, resolved, or was added or reworded since the last visit, and a returning reader opens there; add the same for one who opens the book from a link (a one-line banner on the cover when their stored edition is older). *Done when:* a returning reader sees the count of changed lines before scrolling.
 
 ## Later (2027)
 

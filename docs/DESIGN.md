@@ -18,7 +18,7 @@ An almanac read in the dark: a deep green page, warm cream type, one gold accent
 
 ## Shared figures
 
-- **The century map** (`CenturyMap.tsx`) puts every line on one chart, year across and odds up. It is the cover's picture and sits above the Odds list, where filters fade the lines they leave out. The dots are too small to tap, so the whole chart picks the nearest one and the bar below opens it.
+- **The century map** (`CenturyMap.tsx`) puts every line on one chart, year across and odds up. It is the cover's picture and sits above the Odds list, where filters fade the lines they leave out. The dots are too small to tap, so the whole chart picks the nearest one and the bar below opens it. Crowded dots move sideways only, so the odds are exact and the bar has the year.
 - **The odds bar** (`OddsBar.tsx`) is a line's odds as a length out of 100. A white mark shows where they stood when the forecast was written, if they have moved.
 - **The check-in strip** (in `ThisWeek.tsx`) has one column per check-in and one arrow per line that moved, so a quiet week still shows its place in the record.
 

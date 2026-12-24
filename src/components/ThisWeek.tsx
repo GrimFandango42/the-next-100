@@ -4,7 +4,7 @@ import { MARKET_HISTORY, MARKET_LINKS, isThin, latestRow, shortDate, venueName, 
 import { DOMAIN_META, type ChangelogEntry, type ForecastEvent } from "../schema";
 import { STATUS_LABEL } from "../lib";
 import { useStore } from "../store";
-import { checkinDates, comingDue, gapMoves, latestCheckin, movesByCheckin, movesSince, pct, resolvedSince, signedPoints, sinceFor, type CheckinMoves } from "../views";
+import { checkinDates, comingDue, editedSince, gapMoves, latestCheckin, movesByCheckin, movesSince, pct, resolvedSince, signedPoints, sinceFor, type CheckinMoves } from "../views";
 import NoteText from "./NoteText";
 import OddsBar from "./OddsBar";
 import { when } from "./StoryJourney";
@@ -57,6 +57,8 @@ export default function ThisWeek({ events = data.events, changelog = data.change
   const since = sinceFor(seen, lastCheckin, checkins, data.meta.written);
   const moved = movesSince(events, since.date);
   const resolved = resolvedSince(events, since.date);
+  // A graded line is already listed as resolved.
+  const edited = editedSince(events, since.date).filter((x) => !resolved.includes(x.event));
   const gaps = gapMoves(events, links, rows, checkins, data.meta.written);
   const due = comingDue(events);
   const pulse = movesByCheckin(events, checkins);
@@ -113,6 +115,22 @@ export default function ThisWeek({ events = data.events, changelog = data.change
       )}
 
       <div className="wk-grid">
+        {edited.length > 0 && (
+          <section className="wk-card" data-card="edited" aria-labelledby="wk-edited">
+            <h2 id="wk-edited">Added or reworded {span}</h2>
+            <ul className="wk-list">
+              {edited.slice(0, 8).map((x) => (
+                <li key={x.event.id}>
+                  <button type="button" className="wk-item" data-line={x.event.id} onClick={() => open(x.event.id)}>
+                    <span className="wk-title">{dot(x.event)}{x.event.title}</span>
+                    <span className="wk-reason">{shortDate(x.date)}: {x.change}{x.count > 1 ? ` (and ${x.count - 1} more)` : ""}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {edited.length > 8 && <p className="wk-none">And {edited.length - 8} more. Each line's drawer keeps its full history.</p>}
+          </section>
+        )}
         {pulse.some((c) => c.moves.length > 0) && (
           <section className="wk-card" data-card="pulse" aria-labelledby="wk-pulse">
             <h2 id="wk-pulse">Odds moved, check-in by check-in</h2>

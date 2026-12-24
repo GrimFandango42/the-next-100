@@ -226,6 +226,9 @@ summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outli
 .path-pill svg{width:15px;height:15px;fill:#9fd6ae;flex:none}.path-pill.concentration svg{fill:#e6a28f}
 .guide-kicker{letter-spacing:.06em}
 .rail-name{max-width:170px}
+@media(max-width:1400px){.rail-name{max-width:120px}}
+@media(max-width:1260px){.rail-name{display:none}.rail-years{display:inline}}
+@media(max-width:860px){.rail-years{display:none}}
 .explore-head{max-width:1240px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .explore-title{margin-top:10px}
 #outcomes .branch-choice{margin-bottom:20px}
