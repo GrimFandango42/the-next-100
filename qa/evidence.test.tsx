@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {cpSync,mkdtempSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {data} from '../src/data';
+import {HttpsUrl} from '../src/schema';
 import Figure from '../src/components/Figure';
 import {scoreEvent,type Scorable,type Vintage} from '../scripts/scoring';
 const figure=(id:string)=>renderToStaticMarkup(<Figure ev={data.events.find(e=>e.id===id)!} year={2030} branch="pluralism" active/>);
@@ -79,4 +84,30 @@ test('external Taiwan projection is attributed and incompatible denominators sta
  const e=data.events.find(e=>e.id==='taiwan-leading-edge-share-falls')??data.events.find(e=>e.id.includes('taiwan'))!;
  const bars=e.hero?.bars??[];assert.ok(bars.length);
  assert.equal(bars[2].kind,'reference');assert.notEqual(bars[0].comparisonGroup,bars[2].comparisonGroup);
+});
+test('the data check refuses unsafe links in every place a link can sit',()=>{
+ for(const bad of ['javascript:alert(1)','JavaScript:alert(1)',' javascript:alert(1)','java\nscript:alert(1)','javascript://example.org/%0aalert(1)','data:text/html,x','vbscript:x','http://example.org','//example.org','/x','https:example.org','https://a.org/ b',' https://example.org',''])
+  assert.equal(HttpsUrl.safeParse(bad).success,false,JSON.stringify(bad));
+ assert.equal(HttpsUrl.safeParse('https://example.org/a?b=1#c').success,true);
+ // The real validator, on a copy of the repo's data with one bad link planted in each place.
+ const repo=resolve(import.meta.dirname,'..'),dir=mkdtempSync(join(tmpdir(),'next100-links-')),bad='javascript:alert(1)';
+ try {
+  for(const d of ['data','src','scripts'])cpSync(join(repo,d),join(dir,d),{recursive:true});
+  cpSync(join(repo,'package.json'),join(dir,'package.json'));symlinkSync(join(repo,'node_modules'),join(dir,'node_modules'),'junction');
+  const run=()=>spawnSync(process.execPath,['--import','tsx','scripts/validate.ts'],{cwd:dir,encoding:'utf8'});
+  const edit=(f:string,change:(d:any)=>void)=>{const p=join(dir,'data',f),d=JSON.parse(readFileSync(p,'utf8'));change(d);writeFileSync(p,JSON.stringify(d));};
+  const clean=run();assert.equal(clean.status,0,clean.stderr);
+  // The two files the dataset schema does not cover, first on their own: they must fail a dataset that is otherwise valid.
+  edit('exhibits/arctic.json',d=>{d.source=bad;});
+  edit('sources.json',d=>{d.domains.ai[0].url=bad;(Object.values(d.metrics) as any[][]).find(l=>l.length)![0].url=bad;});
+  const outside=run();assert.equal(outside.status,1);
+  for(const where of ['exhibits/arctic.json source','sources.json domains.ai','sources.json metrics.'])assert.ok(outside.stderr.includes(where),`${where} not refused:\n${outside.stderr}`);
+  edit('events.json',d=>{d[0].history=[{date:'2026-12-01',change:'x',reason:'x',sources:[bad]}];d[0].adjudication={definitionVersion:'v1',outcome:1,rationale:'x',sources:[bad]};});
+  edit('metrics.json',d=>{d[0].observed=[{date:'2026',value:1,source:bad}];d[0].reference=[{label:'x',source:bad,points:[[2026,1]]}];});
+  edit('indicators.json',d=>{d[0].sources=[bad];});
+  edit('changelog.json',d=>{d[0].sources=[bad];});
+  edit('citations.json',d=>{d[bad]={title:null,publisher:null,date:null};});
+  const all=run();assert.equal(all.status,1);
+  for(const where of ['events.0.history.0.sources.0','events.0.adjudication.sources.0','metrics.0.observed.0.source','metrics.0.reference.0.source','indicators.0.sources.0','changelog.0.sources.0',`citations.${bad}`])assert.ok(all.stderr.includes(`${where}: links must start with https://`),`${where} not refused:\n${all.stderr}`);
+ } finally {rmSync(dir,{recursive:true,force:true});}
 });

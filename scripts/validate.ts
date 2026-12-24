@@ -4,7 +4,7 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { Dataset } from "../src/schema";
+import { Dataset, HttpsUrl } from "../src/schema";
 import { MarketLinks, validateHistory, validateLinks } from "./markets-schema";
 import { readHistoryFiles } from "./markets-store";
 
@@ -19,6 +19,11 @@ const raw = {
 const parsed = Dataset.safeParse(raw);
 const errors: string[] = [];
 const vintages = readdirSync(resolve(root, "data/vintages")).filter(f=>f.endsWith(".json")).map(f=>JSON.parse(readFileSync(resolve(root,"data/vintages",f),"utf8")));
+// Links the dataset schema does not cover: the exhibits' sources, which the site links to, and the registry the check-in opens.
+const checkLink = (where: string, url: unknown) => { const r = HttpsUrl.safeParse(url); if (!r.success) errors.push(`${where}: ${r.error.issues.map((i) => i.message).join("; ")}`); };
+for (const f of readdirSync(resolve(root, "data/exhibits")).filter((f) => f.endsWith(".json"))) checkLink(`exhibits/${f} source`, read(`exhibits/${f}`).source);
+const registry = read("sources.json") as Record<"domains" | "metrics", Record<string, { name: string; url: string }[]>>;
+for (const group of ["domains", "metrics"] as const) for (const [id, list] of Object.entries(registry[group])) for (const s of list) checkLink(`sources.json ${group}.${id} "${s.name}"`, s.url);
 if (!parsed.success) {
   for (const i of parsed.error.issues) errors.push(`${i.path.join(".")}: ${i.message}`);
 } else {
