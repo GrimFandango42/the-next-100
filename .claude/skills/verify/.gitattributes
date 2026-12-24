@@ -1,0 +1,2 @@
+# Bash reads a stray carriage return as part of the command, so keep Unix line endings on Windows too.
+*.sh text eol=lf

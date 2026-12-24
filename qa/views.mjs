@@ -48,17 +48,17 @@ for (const [dev, opts] of [["d", { viewport: { width: 1440, height: 900 } }], ["
       const parts = [bar.querySelector(".topbar-name"), ...bar.querySelectorAll(".topbar-views a")];
       const barHits = [];
       for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) if (hit(r(parts[i]), r(parts[j]))) barHits.push(`${parts[i].textContent} / ${parts[j].textContent}`);
-      const outside = parts.filter((e) => r(e).right > innerWidth + 0.5 || r(e).left < -0.5).map((e) => e.textContent);
+      const outside = parts.filter((e) => r(e).right > document.documentElement.clientWidth + 0.5 || r(e).left < -0.5).map((e) => e.textContent);
       // inside every row or card item, the pieces must not overlap each other
       const items = [...document.querySelectorAll(".view:not([hidden]) :is(.wk-item, .odds-item)")];
       const itemHits = [];
       for (const it of items) {
         const kids = [...it.children].filter((k) => r(k).width > 0);
         for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) if (hit(r(kids[i]), r(kids[j]))) itemHits.push(it.dataset.line);
-        if (r(it).right > innerWidth + 0.5) itemHits.push(it.dataset.line + " (past the screen)");
+        if (r(it).right > document.documentElement.clientWidth + 0.5) itemHits.push(it.dataset.line + " (past the screen)");
       }
-      const wide = [...document.querySelectorAll(".view:not([hidden]) *")].filter((e) => !e.closest("svg") && r(e).width > 0 && r(e).right > innerWidth + 1).map((e) => e.tagName + "." + e.className).slice(0, 3);
-      return { over: document.documentElement.scrollWidth - innerWidth, barH: r(bar).height, barHits, outside, itemHits: [...new Set(itemHits)].slice(0, 5), wide, items: items.length };
+      const wide = [...document.querySelectorAll(".view:not([hidden]) *")].filter((e) => !e.closest("svg") && r(e).width > 0 && r(e).right > document.documentElement.clientWidth + 1).map((e) => e.tagName + "." + e.className).slice(0, 3);
+      return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, barH: r(bar).height, barHits, outside, itemHits: [...new Set(itemHits)].slice(0, 5), wide, items: items.length };
     });
     if (m.over > 0) problems.push(`${where}: page scrolls sideways by ${m.over}px`);
     if (m.barHits.length) problems.push(`${where}: top bar items overlap: ${m.barHits.join(", ")}`);
@@ -130,7 +130,7 @@ for (const [dev, opts] of [["d", { viewport: { width: 1440, height: 900 } }], ["
     await settle(400);
     if (!(await p.locator(".odds-sheet[open]").count())) problems.push("odds: the sort and filter sheet did not open");
     await shot("odds-sheet");
-    const sheetOver = await p.evaluate(() => { const s = document.querySelector(".odds-sheet"); const r = s.getBoundingClientRect(); return { over: s.scrollWidth - s.clientWidth, right: r.right - innerWidth }; });
+    const sheetOver = await p.evaluate(() => { const s = document.querySelector(".odds-sheet"); const r = s.getBoundingClientRect(); return { over: s.scrollWidth - s.clientWidth, right: r.right - document.documentElement.clientWidth }; });
     if (sheetOver.over > 0 || sheetOver.right > 0.5) problems.push("odds: the sheet is wider than the screen");
     await p.locator(".sort-option", { hasText: "Odds now" }).click();
     await p.locator(".odds-sheet .chip", { hasText: "Has a market" }).click();
