@@ -11,9 +11,17 @@ A change is done when you have watched it work, not when it looks right in the d
 bash .claude/skills/verify/verify.sh
 ```
 
-It installs packages if they are missing, then runs the build (data rules, types, bundle), the book, evidence, market and view tests, the scorer and the deploy-script test side by side. One `PASS` or `FAIL` line each; it exits 1 if any failed.
+It installs packages if they are missing or out of date, then runs the build (data rules, types, bundle), the book, evidence, market and view tests, the scorer and the deploy-script test side by side. One `PASS` or `FAIL` line each; it exits 1 if any failed.
 
-If a check fails, find out whether you caused it: `git stash -u`, run it again, `git stash pop`. Fix what you broke. If it already failed on `main`, say so by name in the pull request; do not hide it, skip it or loosen the test. Never weaken `scripts/validate.ts` to make data pass.
+If a check fails, find out whether you caused it by running the same checks on a clean `main`:
+
+```bash
+git fetch -q origin main && B=$(mktemp -d) && git worktree add -q --detach "$B/main" origin/main
+ln -s "$PWD/node_modules" "$B/main/node_modules"
+bash "$B/main/.claude/skills/verify/verify.sh"; git worktree remove --force "$B/main"
+```
+
+Fix what you broke. If it already failed on `main`, say so by name in the pull request; do not hide it, skip it or loosen the test. Never weaken `scripts/validate.ts` to make data pass.
 
 ## 2. Browser sweeps (when the change touches `src/`, `index.html`, `public/` or anything a page draws)
 
@@ -22,6 +30,7 @@ Serve the build, then run all three sweeps side by side:
 ```bash
 npm run build
 npx vite preview --port 4174 --strictPort > /tmp/next100-preview.log 2>&1 & PREVIEW=$!
+sleep 1; kill -0 $PREVIEW || echo "STOP: port 4174 is taken, so the sweeps would test an old build"
 timeout 20 bash -c 'until curl -sf http://localhost:4174/ >/dev/null; do sleep 0.3; done'
 export PW_CHROMIUM="${PW_CHROMIUM:-${CHROME_PATH:-}}"     # a cloud session sets CHROME_PATH; empty = Playwright's own browser
 node qa/book.mjs http://localhost:4174/ & B=$!
@@ -30,6 +39,8 @@ node qa/views.mjs http://localhost:4174/ & V=$!
 wait $B; echo "book $?"; wait $O; echo "overflow $?"; wait $V; echo "views $?"
 kill $PREVIEW
 ```
+
+Exit 0 is not enough for `book` and `overflow`; read what they print. In `book`, `errs` must be `[]`, the two `sw` numbers equal and `sheet` true, for both `d` and `m`. In `overflow`, "worst extra width" and "explore" must be 0. Only `views` fails by itself on everything it checks.
 
 Then open the screenshots in `qa/out/` for the pages you changed, desktop (`d-`) and phone (`m-`), and look at them. What clean output looks like is in `qa/README.md`. If the web-font host is blocked, run `qa/views.mjs` with `--block-fonts`.
 

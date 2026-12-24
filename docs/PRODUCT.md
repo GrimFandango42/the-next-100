@@ -16,7 +16,7 @@ When these conflict, the order above decides.
 
 ## Principles
 
-1. **Checkable beats clever.** A line without a test that could fail does not belong here.
+1. **Checkable beats clever.** A new line needs a test that could fail. The few marked `scenario` are labelled unscored on purpose: don't add more, and don't cut them for that reason alone.
 2. **No source, no change.** A URL somebody opened, not a search snippet.
 3. **The record is never tidied.** Old odds, old reasons and misses stay visible. A miss shown plainly is worth more than a hit.
 4. **The forecast is the product; the site serves it.** A feature earns its place by helping a reader understand, compare or challenge a line.
@@ -31,7 +31,7 @@ When these conflict, the order above decides.
 
 ## What we do not do
 
-- Accounts, tracking, advertising, notifications.
+- Accounts (for now), tracking, advertising, notifications.
 - Set a line to match a prediction market. A market price is evidence, never the answer.
 - Autoplay, tours or a second way to navigate.
 - Rewrite a title, test or past entry to make the record look better.

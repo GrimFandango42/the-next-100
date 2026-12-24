@@ -25,7 +25,8 @@ Use the variables in `:root` of [`src/styles.css`](../src/styles.css) and never 
 | `--bg`, `--panel`, `--panel-2`, `--line` | Page, cards, raised cards, hairlines |
 | `--fg`, `--muted` | Text, secondary text |
 | `--accent`, `--accent-ink` | The one gold accent, and text on it |
-| `--good`, `--warn`, `--bad` | Status only: graded lines and confidence |
+| `--good`, `--warn`, `--bad` | Good, caution, bad: grades, confidence, scenarios, indicators |
+| `--cool` | Links and market prices |
 | `--d-*` | One colour per domain, matched by `DOMAIN_META` in `src/schema.ts` |
 | `--display`, `--body`, `--mono` | Headlines, reading text, figures and labels |
 

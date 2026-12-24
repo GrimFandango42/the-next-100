@@ -3,9 +3,11 @@
 # Usage: bash .claude/skills/verify/verify.sh      Exit code: 0 = all passed, 1 = something failed.
 set -uo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
-[[ -d node_modules ]] || npm ci --no-audit --no-fund || exit 1
+[[ node_modules/.package-lock.json -nt package-lock.json ]] || npm ci --no-audit --no-fund || exit 1
 LOGS=$(mktemp -d)
-PY=$(command -v python3 || command -v python)
+PY=; for p in python3 python; do
+  "$p" -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null && { PY=$p; break; }
+done
 
 names=(); pids=()
 check() { local name=$1; shift; "$@" >"$LOGS/$name.log" 2>&1 & names+=("$name"); pids+=("$!"); }

@@ -20,16 +20,17 @@ Static files built from this public repository and served by one small web serve
 
 ## Rules
 
-- Everything except the weekly check-in goes through a pull request with green CI. The check-in commits `data/` straight to `main` and touches nothing else.
+- Everything except the weekly check-in goes through a pull request with green CI. The check-in commits `data/` (and `SOURCES.md` once a quarter) straight to `main`.
 - Never merge a stranger's change to `deploy/`, `.github/`, `package.json`, `package-lock.json` or `scripts/` without reading every line.
 - Add a dependency only when it replaces a meaningful amount of our own code, and commit the lockfile with it.
-- Text from `data/` and from market feeds is rendered as text, never as HTML. Every link in `data/` must start with `https:`; the validator only checks that it is a web address, so look.
+- Text from `data/` and from market feeds is rendered as text, never as HTML. Every link in `data/` must start with `https://`. The validator does not enforce that yet and links go straight into the page, so check every new one yourself.
 - `OPENAI_API_KEY`, used by the optional art script, is read from the environment and never written down.
 - An agent does not need server access. If a task seems to, stop and ask the maintainer.
 
 ## Accepted for now
 
 - **No rate limits, login or bot protection.** There is nothing behind the page to abuse.
+- **The server keeps an ordinary access log.**
 - **Fonts load from Google,** so a reader's browser contacts Google.
 - **The repository and the full forecast history are public,** and can be copied.
 - **A bad deploy can be live for a few minutes.** A failed build leaves the old site up, and the previous version is kept for rollback.
