@@ -12,7 +12,7 @@ Counted from `data/` and the code on 24 December 2026.
 
 | Promise | Today |
 | --- | --- |
-| People can catch it being wrong | No scored line's window closes before the end of 2028. Five close that year and 14 by the end of 2030. |
+| People can catch it being wrong | No scored line's window closes before the end of 2028. Five close that year and 14 by the end of 2030. The rules then wait one more year before calling a miss, so the first miss cannot be recorded before the end of 2029. |
 | Figures are drawn from data | `data/` holds one measured year-by-year series, Arctic ice. The seven metrics have six measured points between them. |
 | Every page has its own figure | Eight pages draw their own odds a second time, as dots. The fossil CO₂ page draws temperature. |
 | The century forks in 2039 | Choosing a path changes no line's odds. None of the 16 scored lines dated after 2039 has odds per path. |
@@ -62,7 +62,7 @@ Give each scored line after 2039 two odds, one per path, and give the strongest 
 
 - Arithmetic keeps it honest. The two path odds, weighted by the hinge (57/43 today), must average to the published odds, and each linked pair must do the same. The validator refuses a build that contradicts itself.
 - The fork page then shows every line that moves, sorted by how far. This is the picture of why the hinge matters.
-- These are judgments, each with a written reason. They are never presented as a fitted model, and adding them moves no published odds.
+- These are judgments, each with a written reason. They are never presented as a fitted model, and adding them moves no published odds. Path odds and link numbers are not scored unless the maintainer decides otherwise, in `CHECKIN.md`, first.
 - `related` stays allowed for a link we cannot put a number on.
 
 ### 5. Rivals on the same line
@@ -72,7 +72,7 @@ One row per line with everybody's number: ours, the markets we already track, ex
 - 19 lines already have a market, and a figure for it in the evidence section. This extends that figure and brings it to Odds.
 - Every line gets a base rate, or a sentence on why there is none.
 - The reader can add their own number. It stays in their browser, with no account, and shows how they did when the line resolves.
-- A rival never sets our odds. Each vintage freezes the rivals' numbers beside ours, so later everyone is graded on the same day's view.
+- A rival never sets our odds. Each vintage freezes the rivals' numbers beside ours, so later everyone can be compared on the same day's view. Scoring rivals, or a reader's own number, is a new scoring rule: the maintainer decides it first, and `CHECKIN.md` changes before any code.
 - Asking other AI models needs a key and costs money, so that part waits for the maintainer. Expert panels and Metaculus wait until their reuse terms have been read.
 
 ## Order of work
@@ -82,14 +82,14 @@ One pull request per item. A wave ends when its gate passes, not on a date.
 | Wave | Build | Gate |
 | --- | --- | --- |
 | **0. Repairs** | The CO₂ page draws emissions. Its reasoning and its test agree on how many falling years count (one says two, the other three), and it says which definition its 2025 figure uses. Sources for the nine lines without any, or a plain statement that there are none. | No page draws the wrong quantity. |
-| **1. Catchable** | Series format and the first six series. Twelve stepping stones, once scoring is settled. A due calendar on This week. | A reader can name something the site will be right or wrong about within three months. |
+| **1. Catchable** | Series format and the first six series. Twelve stepping stones, once scoring is settled. A due calendar on This week. | A reader can name something the site will be right or wrong about within six months. |
 | **2. Connected** | Draw a century, independent first. Path odds for the 16 lines. Numbers on the strongest links. The validator check. The fork page. | Choosing a path visibly moves every line whose two odds differ, and the build refuses odds that contradict each other. |
 | **3. Contested** | Base rates. The rivals figure. The reader's own odds. Rivals frozen in vintages. | Every scored line shows at least one number that is not ours, or says why not. |
 | **4. Carried** | A static page per line with its own share image. A feed of check-ins. A dated yearly edition to print, first due on 22 October 2027. | A shared line previews as that line, and the feed validates. |
 
 Running through all four:
 
-- **Chapter pictures.** Each chapter opens on the life of a child born in 2026: their age across the bottom, the chapter's lines above it, sized by odds. It replaces a list with one picture, and gives each chapter a tint of its own.
+- **Chapter pictures.** Each chapter opens on the life of a child born in 2026: their age across the bottom, the chapter's lines above it, sized by odds. The last chapter runs past any one life, so its picture passes to their grandchildren, as its pages already do. It replaces a list with one picture, and gives each chapter a tint of its own.
 - **Speed.** The main script is 807 kB (224 kB compressed). Measure the first screen on a mid-range phone before wave 1 and hold it under two seconds throughout.
 - **Accessibility.** Read the book once with VoiceOver and once with NVDA, on real devices, and fix what that finds.
 
@@ -98,6 +98,7 @@ Running through all four:
 - **Carried over:** absorbing 2026 into the energy, risk and Clock lines; replacing vendor sources behind a moved line; computing the indicators that can be computed; the adjudication walkthrough before the first grade. These belong to check-ins.
 - **Later:** a calibration chart once about 15 questions have resolved, which stepping stones bring years closer; a past edition's odds beside today's; translations.
 - **Dropped:** threads as columns in the Overview, which *Draw a century* replaces; choosing a share image by hash, which cannot work because a server never sees the hash.
+- **On the October list and not planned here:** one caption format for every figure; the figure above the fold on the smallest phones; a reading time on the cover; a written line budget; the top signal as a question on each page; a "what changed" banner on the cover for a returning reader. Any of them can come back as an issue.
 
 ## How this list changes
 
