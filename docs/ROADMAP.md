@@ -1,56 +1,107 @@
 # Roadmap
 
-Where the site goes from here, in the order it should go. Four tracks — **data**, **visuals**, **interaction**, **consumption** — and a fifth for the machinery that keeps it honest. Each item says what it is, why it earns a place, and how we'd know it worked. Dates are intentions, not promises; the check-in cadence is the only fixed clock.
+Where the project goes next. Written 24 December 2026; it replaces the October list, which is in this file's git history.
 
-Principles that outrank anything below: three views (This week, Odds, the book) and one drawer per line, no other navigation; figures drawn from data, never decoration; no hedging filler on the page; no source, no change; never rewrite history.
+The site now reads well. The next step is to make the forecast **catchable sooner, drawn from real measurements, and playable as one connected century**. Five bets, built in four waves.
 
-## Now → next check-in (late October – November 2026)
+[PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) outrank anything here: three views and one drawer, no source no change, the record is never tidied, the phone comes first.
 
-**Data**
-- **Absorb 2026.** The forecast was written before it knew about the Iran war (since 28 Feb), the Hugging Face agent incident, Commerce switching off a lab's models, the US–China incident channel. Re-read the energy, risk and Clock lines against them in a sourced check-in rather than a reflex. *Done when:* every line whose signals fired in 2026 has a 2026 history entry.
-- **Re-anchor the vendor-sourced moves.** Humanoids, AI drugs, the research loop and the-silence still lean on sponsor or trade sources (`SOURCES.md` lists them). *Done when:* each has one primary or institutional source in history.
-- **Signature exhibits for the lines that have a real series.** The population and Arctic exhibits set the pattern: a pinned, hashed extract from the measuring institution, a chart that reads at a glance, variants the reader can flip without touching the forecast. Next in line: warming (Copernicus annual series beside the stripes), fossil CO₂ (Global Carbon Budget), US data-centre share (LBNL), recent-graduate unemployment (NY Fed), SOX drawdown (FRED). *Done when:* six lines carry an exhibit whose data file has a source URL and SHA.
+## Where it falls short
 
-**Visuals**
-- **One figure vocabulary.** Seven figure kinds plus six exhibit types plus two signature exhibits is three visual grammars. Fold them into one: every page gets a *figure* (data) and, where it helps, a *stage strip* (the explainer tabs), with the same kicker, caption and source line. *Done when:* `Figure.tsx` is the only entry point and the caption format is identical on every page.
-- **The phone first screen.** Title, one sentence, the odds, the figure — in that order, inside the first 100svh, on every page. The odds are there on every page at 390 × 844; the longest titles still push the figure down on small phones. *Done when:* the sweep reports the figure's top edge above the fold on iPhone SE for all 55 pages.
+Counted from `data/` and the code on 24 December 2026.
 
-**Interaction**
-- **The branch flip should feel like a flip.** Changing the path on the fork page re-renders twenty figures and a table; nothing tells you what changed. Animate the numbers that move (CountUp on the differs table, curve morphs on the metric figures) and show a one-line "on this path: …" under the odds of each branch-aware line. *Done when:* flipping on any page produces visible motion on that page.
-- **Overview as the map.** It already filters by thread and searches. Add the four threads as columns so the century reads as a weave, and show each line's odds as a dot you can scan. *Done when:* the Overview answers "what does the planet thread look like in the 2040s" without opening a page.
+| Promise | Today |
+| --- | --- |
+| People can catch it being wrong | No scored line's window closes before the end of 2028. Five close that year and 14 by the end of 2030. The rules then wait one more year before calling a miss, so the first miss cannot be recorded before the end of 2029. |
+| Figures are drawn from data | `data/` holds one measured year-by-year series, Arctic ice. The seven metrics have six measured points between them. |
+| Every page has its own figure | Eight pages draw their own odds a second time, as dots. The fossil CO₂ page draws temperature. |
+| The century forks in 2039 | Choosing a path changes no line's odds. None of the 16 scored lines dated after 2039 has odds per path. |
+| Lines lead to each other | 62 of the 72 links say only "related", and none carries a number. |
+| Every number has a source | Nine lines cite none. |
 
-**Consumption**
-- **Reading time and progress.** 62 pages is a long read; say so on the cover ("about 40 minutes; chapter 1 is 8") and let the strip's progress bar mean something. *Done when:* the cover states the time and it's within 20% of a real read.
-- **Share a page.** Every page has a deep link (`#story-<id>`); give it an OG image per line (the figure on the book's background) so a shared page previews as that prediction, not the cover. *Done when:* `public/og/<id>.png` exists for all lines and `index.html` picks it by hash at build time or via a tiny edge rewrite.
+## The five bets
 
-## Next quarter (December 2026 – February 2027)
+### 1. Stepping stones
 
-**Data**
-- **The first grades.** The 2027 lines come due. Before they do: adjudication fields on each (`adjudication: {outcome, rationale, sources, definitionVersion}`), the two scores on the track-record page, and a worked example of a graded line in `CHECKIN.md`. *Done when:* the first resolved line shows a founding and a strict score on the site.
-- **Metrics with observed series, not points.** `population`, `warming`, `work-hours`, `off-earth` get yearly observed arrays from the registry sources so the curves show a solid observed line meeting a dashed forecast. *Done when:* every metric figure draws observed as a line, not rings.
-- **Indicators that compute.** Four of the seven indicators (open-weights gap, compute ownership, incidents, labor response) can be numbers from Epoch, BLS and the incident registry rather than a hand-set reading. *Done when:* their `reading` is derived from a stored series with the formula in the note.
-- **A line budget.** 55 is right; 80 is a catalogue. New lines replace or merge weak ones (two of the far space lines overlap) rather than add. *Done when:* `CONTRIBUTING.md` states the budget and the merge rule.
+Small dated questions that sit under a line and come due within months. The raw material is written: the lines hold 150 signals and 59 unfinished milestones, almost all without a deadline or odds. "Long March 10 reaches orbit" becomes "by 30 June 2027, at some stated odds, counted this way".
 
-**Visuals**
-- **Era palettes.** Five chapters, one palette. A restrained shift per era (the greens cool toward 2200) would let a reader feel where they are without reading the strip. *Done when:* a screenshot of any page can be placed in its chapter by colour alone.
-- **The fork page as the centrepiece.** It is the most important page and currently the plainest. Two planets or two worlds drawn from the two branches' metrics at 2060 — population, hours, lifespan, actors, clock — side by side, animated on choice. *Done when:* the fork page is the one people screenshot.
+Twelve new ones a quarter, each due by the end of the next quarter, would bring 36 due in 2027 and 84 by the end of 2028, against none and five now.
 
-**Interaction**
-- **Keyboard and screen-reader pass on a real device.** Headless checks say the structure is sound; nobody has read it with VoiceOver. *Done when:* a full read-through on iOS VoiceOver and NVDA produces a list of fixes and they're shipped.
-- **"What would change your mind?" on every page.** The signals already exist; render the top one as a question under the odds ("If OpenAI reports India as #1, this resolves"). *Done when:* every page shows one signal in that form.
+![Predictions due by the end of each year: 0, 5, 9, 14 and 20 today, against 36, 84, 132, 180 and 228 stepping stones](images/roadmap/grades.png)
 
-**Consumption**
-- **A weekly digest that writes itself.** The check-in already writes a changelog entry; render the latest as a short, shareable page (`/this-week`) and an RSS/Atom feed. *Done when:* the feed validates and the Monday check-in populates it with no extra step.
-- **Return visits.** This week lists what moved, resolved or otherwise changed since the last visit, and a returning reader opens there; add the same for one who opens the book from a link (a one-line banner on the cover when their stored edition is older). *Done when:* a returning reader sees the count of changed lines before scrolling.
+- They live in the line's drawer and in This week. They are not lines and do not get pages, so the line count stays where it is.
+- Each has a frozen test, odds, a due date and a source, under the same rules as a line. A miss stays visible.
+- **Scoring needs the maintainer's decision first.** The proposal is a third number of their own, never mixed into the founding or strict score, written into `CHECKIN.md` before any code.
 
-## Later (2027)
+### 2. The record behind every bet
 
-- **Calibration, once there is enough to calibrate.** After ~15 resolved lines: a calibration plot (stated odds vs. hit rate) on the track-record page, by tier and by force, with the honest sample-size note. Not before.
-- **Vintage diffing.** "Show me the forecast as it was on 2026-10-22" — the vintages exist; a read-only toggle in the Overview to view a past edition's odds beside today's.
-- **Contributor forecasts.** Let a reader record their own odds on a line (local only, or a signed-in layer later) and see how they did when it resolves. The founding/strict split already supports it.
-- **Translations.** The data model separates copy from code; the book is ~15k words. Spanish and Hindi first, given where the readers of the India and Africa lines are.
-- **Print.** A PDF of the current edition, generated at check-in time: the book as a book, dated, with the vintage hash on the cover.
+Where a line rests on something measured, its page shows the measurement running up to the shaded window it has to hit. The reader sees the size of the bet without reading.
+
+| Now | Proposed |
+| --- | --- |
+| ![The CO₂ page today, drawn as temperature stripes](images/roadmap/record-now.png) | ![Mock-up: measured emissions from 1950 to 2025, with the 2030–33 window shaded](images/roadmap/record.png) |
+
+- One format, `data/series/<id>.json`: source, edition, licence, date retrieved, SHA-256 of the source file, unit, points. It generalises `data/exhibits/`.
+- `npm run series:pull` fetches; a person or the check-in reviews the diff and commits it. Nothing is fetched while someone reads.
+- First six: fossil CO₂, temperature, life expectancy, US data-center power, the SOX index, AI capability. Then every line that has an honest series. Target 20 lines.
+- A line with no honest series keeps its milestone ladder. No invented curves.
+
+### 3. Draw a century
+
+Tap once and the site draws one possible century from the forecast's own odds: which lines come true, in order, down the screen. Tap again and it changes. After a few, a reader feels what 57% means, which a percentage alone rarely manages.
+
+![Mock-up: fifty predictions as rows, forty possible centuries as columns, one highlighted](images/roadmap/century.png)
+
+- It takes the cover's place under the title and works on Odds. It starts only on a tap and has a plain-text version of the same result.
+- The first version treats lines as independent and says so. The second uses the links in bet 4.
+- The draw is seeded, so a century has a link and can be shared.
+
+### 4. A fork that changes things
+
+Give each scored line after 2039 two odds, one per path, and give the strongest links a number: how likely is this if that happened, and if it did not.
+
+- Arithmetic keeps it honest. The two path odds, weighted by the hinge (57/43 today), must average to the published odds, and each linked pair must do the same. The validator refuses a build that contradicts itself.
+- The fork page then shows every line that moves, sorted by how far. This is the picture of why the hinge matters.
+- These are judgments, each with a written reason. They are never presented as a fitted model, and adding them moves no published odds. Path odds and link numbers are not scored unless the maintainer decides otherwise, in `CHECKIN.md`, first.
+- `related` stays allowed for a link we cannot put a number on.
+
+### 5. Rivals on the same line
+
+One row per line with everybody's number: ours, the markets we already track, expert panels, a base rate from history, and other AI models asked the same question on the same day. The widest disagreement comes first.
+
+- 19 lines already have a market, and a figure for it in the evidence section. This extends that figure and brings it to Odds.
+- Every line gets a base rate, or a sentence on why there is none.
+- The reader can add their own number. It stays in their browser, with no account, and shows how they did when the line resolves.
+- A rival never sets our odds. Each vintage freezes the rivals' numbers beside ours, so later everyone can be compared on the same day's view. Scoring rivals, or a reader's own number, is a new scoring rule: the maintainer decides it first, and `CHECKIN.md` changes before any code.
+- Asking other AI models needs a key and costs money, so that part waits for the maintainer. Expert panels and Metaculus wait until their reuse terms have been read.
+
+## Order of work
+
+One pull request per item. A wave ends when its gate passes, not on a date.
+
+| Wave | Build | Gate |
+| --- | --- | --- |
+| **0. Repairs** | The CO₂ page draws emissions. Its reasoning and its test agree on how many falling years count (one says two, the other three), and it says which definition its 2025 figure uses. Sources for the nine lines without any, or a plain statement that there are none. | No page draws the wrong quantity. |
+| **1. Catchable** | Series format and the first six series. Twelve stepping stones, once scoring is settled. A due calendar on This week. | A reader can name something the site will be right or wrong about within six months. |
+| **2. Connected** | Draw a century, independent first. Path odds for the 16 lines. Numbers on the strongest links. The validator check. The fork page. | Choosing a path visibly moves every line whose two odds differ, and the build refuses odds that contradict each other. |
+| **3. Contested** | Base rates. The rivals figure. The reader's own odds. Rivals frozen in vintages. | Every scored line shows at least one number that is not ours, or says why not. |
+| **4. Carried** | A static page per line with its own share image. A feed of check-ins. A dated yearly edition to print, first due on 22 October 2027. | A shared line previews as that line, and the feed validates. |
+
+Running through all four:
+
+- **Chapter pictures.** Each chapter opens on the life of a child born in 2026: their age across the bottom, the chapter's lines above it, sized by odds. The last chapter runs past any one life, so its picture passes to their grandchildren, as its pages already do. It replaces a list with one picture, and gives each chapter a tint of its own.
+- **Speed.** The main script is 807 kB (224 kB compressed). Measure the first screen on a mid-range phone before wave 1 and hold it under two seconds throughout.
+- **Accessibility.** Read the book once with VoiceOver and once with NVDA, on real devices, and fix what that finds.
+
+## Carried over, later and dropped
+
+- **Carried over:** absorbing 2026 into the energy, risk and Clock lines; replacing vendor sources behind a moved line; computing the indicators that can be computed; the adjudication walkthrough before the first grade. These belong to check-ins.
+- **Later:** a calibration chart once about 15 questions have resolved, which stepping stones bring years closer; a past edition's odds beside today's; translations.
+- **Dropped:** threads as columns in the Overview, which *Draw a century* replaces; choosing a share image by hash, which cannot work because a server never sees the hash.
+- **On the October list and not planned here:** one caption format for every figure; the figure above the fold on the smallest phones; a reading time on the cover; a written line budget; the top signal as a question on each page; a "what changed" banner on the cover for a returning reader. Any of them can come back as an issue.
 
 ## How this list changes
 
-Anyone — person or agent — can propose an item by opening an issue with the *Propose a line* or *Site bug* template, or a PR against this file. Items move up when a reader asks for them or a check-in needs them; they come off when done or when a better idea replaces them. Reviews that argue with this plan live in `docs/reviews/`.
+Open an issue with the *Propose a line* or *Site bug* template, or a pull request against this file. Items move up when a reader asks or a check-in needs them, and come off when done or beaten by a better idea. Reviews that argue with this plan live in [`reviews/`](reviews/).
+
+The mock-ups are drawn from the forecast's own data as of 24 December 2026. The emissions series in them is Our World in Data's CO₂ dataset, from the Global Carbon Project (CC BY 4.0).
